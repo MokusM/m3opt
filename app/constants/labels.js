@@ -1,0 +1,16 @@
+export const labels = {
+	home: 'M3OPT, на головну',
+	menu: 'Меню',
+	siteMenu: 'Меню сайту',
+	telegram: 'Telegram',
+	toTop: 'Нагору',
+	prevSlide: 'Попередній слайд',
+	nextSlide: 'Наступний слайд',
+	map: 'Карта України з портами й складами',
+	port: 'Порт',
+	stock: 'Склад',
+	call: 'Зателефонувати',
+	rating: 'Оцінка',
+	ratingOf: 'з',
+	phoneIncomplete: 'Введіть номер повністю',
+}

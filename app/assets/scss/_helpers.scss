@@ -1,0 +1,86 @@
+$min-width: 320px;
+$max-width: 1700px;
+
+$font-base: 'Geometria', sans-serif;
+$font-title: 'Montserrat', sans-serif;
+
+$color-bg: #141414;
+$color-white: #ffffff;
+$color-red: #ff2507;
+$color-orange: #ff3d00;
+$color-text: #545454;
+
+$gradient-dark: linear-gradient(41.76deg, #000000 14.57%, #151515 84.88%);
+$gradient-red: linear-gradient(262.21deg, #ff3d00 1.73%, #ff2507 100%);
+$gradient-popup: linear-gradient(41.76deg, #000000 14.57%, #151515 84.88%), linear-gradient(96.7deg, #262626 0%, #0f0f0f 100%), #ffffff;
+
+@mixin wrapper {
+	min-width: $min-width;
+	max-width: $max-width;
+	padding: 0 40px;
+	margin: 0 auto;
+	position: relative;
+
+	@media screen and (max-width: 1023px) {
+		padding: 0 50px;
+	}
+
+	@media screen and (max-width: 767px) {
+		padding: 0 25px;
+	}
+
+	@media screen and (max-width: 374px) {
+		padding: 0 15px;
+	}
+}
+
+@mixin desktop {
+	@media screen and (min-width: 1024px) {
+		@content;
+	}
+}
+
+@mixin text-gradient($angle: 90deg) {
+	color: $color-red;
+	background: linear-gradient($angle, $color-orange, $color-red);
+	-webkit-background-clip: text;
+	background-clip: text;
+	-webkit-text-fill-color: transparent;
+}
+
+@mixin hide-scrollbar {
+	scrollbar-width: none;
+
+	&::-webkit-scrollbar {
+		display: none;
+	}
+}
+
+@mixin form-control {
+	font-family: $font-base;
+	font-weight: normal;
+	font-size: 16px;
+	line-height: 22px;
+	color: $color-white;
+	padding: 5px 32px;
+	height: 69px;
+	border: 1px solid #4e4e4e;
+	border-radius: 52px;
+	background: transparent;
+	width: 100%;
+	outline: none;
+	appearance: none;
+
+	&::placeholder {
+		color: $color-white;
+		opacity: 1;
+	}
+
+	&:focus::placeholder {
+		color: transparent;
+	}
+
+	&:focus {
+		border-color: $color-orange;
+	}
+}

@@ -1,0 +1,219 @@
+@font-face {
+	font-family: 'Montserrat';
+	src: url('~/assets/fonts/Montserrat-SemiBold.woff2') format('woff2');
+	font-weight: 600;
+	font-style: normal;
+	font-display: swap;
+}
+
+@font-face {
+	font-family: 'Montserrat';
+	src: url('~/assets/fonts/Montserrat-ExtraBold.woff2') format('woff2');
+	font-weight: 800;
+	font-style: normal;
+	font-display: swap;
+}
+
+@font-face {
+	font-family: 'Geometria';
+	src: url('~/assets/fonts/Geometria.woff2') format('woff2');
+	font-weight: normal;
+	font-style: normal;
+	font-display: swap;
+}
+
+@font-face {
+	font-family: 'Geometria';
+	src: url('~/assets/fonts/Geometria-Medium.woff2') format('woff2');
+	font-weight: 500;
+	font-style: normal;
+	font-display: swap;
+}
+
+@font-face {
+	font-family: 'Geometria';
+	src: url('~/assets/fonts/Geometria-Bold.woff2') format('woff2');
+	font-weight: bold;
+	font-style: normal;
+	font-display: swap;
+}
+
+@font-face {
+	font-family: 'icomoon';
+	src: url('~/assets/fonts/icomoon.woff') format('woff');
+	font-weight: normal;
+	font-style: normal;
+	font-display: block;
+}
+
+[class^='icon-'],
+[class*=' icon-'] {
+	font-family: 'icomoon' !important;
+	speak: never;
+	font-style: normal;
+	font-weight: normal;
+	font-variant: normal;
+	text-transform: none;
+	line-height: 1;
+	-webkit-font-smoothing: antialiased;
+	-moz-osx-font-smoothing: grayscale;
+}
+
+.icon-user::before {
+	content: '\e910';
+}
+
+.icon-weight::before {
+	content: '\e90f';
+}
+
+.icon-phone-border::before {
+	content: '\e915';
+}
+
+.icon-arr-left::before {
+	content: '\e900';
+}
+
+.icon-arr-right::before {
+	content: '\e901';
+}
+
+.icon-arr-top::before {
+	content: '\e902';
+}
+
+.icon-house::before {
+	content: '\e904';
+}
+
+.icon-kyivstar::before {
+	content: '\e905';
+}
+
+.icon-lifecell::before {
+	content: '\e906';
+}
+
+.icon-like::before {
+	content: '\e907';
+}
+
+.icon-map::before {
+	content: '\e908';
+}
+
+.icon-phone::before {
+	content: '\e909';
+}
+
+.icon-pin::before {
+	content: '\e90a';
+}
+
+.icon-port::before {
+	content: '\e90b';
+}
+
+.icon-star::before {
+	content: '\e90c';
+}
+
+.icon-star-full::before {
+	content: '\e90d';
+}
+
+.icon-telegram::before {
+	content: '\e90e';
+}
+
+*,
+*::before,
+*::after {
+	box-sizing: border-box;
+}
+
+html {
+	-webkit-text-size-adjust: none;
+	text-size-adjust: none;
+	background-color: $color-bg;
+}
+
+body {
+	margin: 0;
+	font-family: $font-base;
+	font-size: 13px;
+	line-height: 1;
+	background-color: $color-bg;
+	min-width: $min-width;
+	overflow-x: hidden;
+	overscroll-behavior: none;
+	-webkit-font-smoothing: antialiased;
+	-moz-osx-font-smoothing: grayscale;
+
+	@include hide-scrollbar;
+}
+
+h1,
+h2,
+p,
+ul,
+figure {
+	margin: 0;
+	padding: 0;
+}
+
+ul {
+	list-style: none;
+}
+
+img {
+	display: block;
+	max-width: 100%;
+}
+
+a {
+	color: inherit;
+	transition:
+		color 0.2s linear,
+		background-color 0.2s linear,
+		border-color 0.2s linear;
+	text-decoration: none;
+	-webkit-tap-highlight-color: transparent;
+}
+
+button,
+input,
+textarea {
+	font-family: $font-base;
+	border-radius: 0;
+	appearance: none;
+}
+
+button {
+	cursor: pointer;
+	-webkit-tap-highlight-color: transparent;
+}
+
+a,
+button,
+input,
+textarea,
+label {
+	outline: none;
+
+	&:focus-visible {
+		outline: 2px solid $color-orange;
+		outline-offset: 3px;
+	}
+}
+
+.visually-hidden {
+	position: absolute;
+	width: 1px;
+	height: 1px;
+	margin: -1px;
+	overflow: hidden;
+	clip: rect(0 0 0 0);
+	white-space: nowrap;
+}
