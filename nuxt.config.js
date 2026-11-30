@@ -10,6 +10,7 @@ export default defineNuxtConfig({
 			title: 'Головна',
 			meta: [
 				{ name: 'format-detection', content: 'telephone=no' },
+				{ name: 'robots', content: 'noindex, nofollow' },
 				{ name: 'viewport', content: 'width=device-width, initial-scale=1' },
 				{ name: 'description', content: 'Якісний цемент оптом і вроздріб з портів і складів. Доставка в будь-яку точку України.' },
 			],

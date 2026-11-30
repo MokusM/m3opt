@@ -6,7 +6,7 @@ export const subscribeButton = 'Надіслати'
 
 export const policyLink = 'Політика конфіденційності'
 
-export const copyright = '"М3ОРТ" 2021. Усі права захищено (с)'
+export const copyright = 'Демо: ремастер власного лендингу 2021 року, контакти вигадані'
 
 export const developerText = 'Дизайн і розробка QBETA'
 
