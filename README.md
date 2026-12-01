@@ -1,6 +1,6 @@
 # M3OPT — ремастер лендингу постачальника цементу
 
-Переписаний на сучасному стеку лендинг 2021 року. Оригінал: `mokusm.github.io/pr/m3opt`, зроблений на jQuery, Slick, Fancybox і Locomotive Scroll, текст російською.
+Переписаний на сучасному стеку лендинг 2021 року. Оригінал: `mokusm.github.io/originals/m3opt`, зроблений на jQuery, Slick, Fancybox і Locomotive Scroll, текст російською.
 
 Ремастер наживо: https://mokusm.github.io/m3opt/. Кожен пуш у `main` збирає й викладає сторінку через GitHub Actions (`.github/workflows/pages.yml`).
 
