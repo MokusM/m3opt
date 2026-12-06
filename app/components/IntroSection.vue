@@ -867,5 +867,9 @@ usePageIntro(intro, () => {
 	.intro__trowel {
 		transition: none;
 	}
+
+	.intro__trowel--moved {
+		translate: none;
+	}
 }
 </style>

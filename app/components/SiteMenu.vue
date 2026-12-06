@@ -397,4 +397,12 @@ const openFromMenu = (name) => {
 		line-height: 28px;
 	}
 }
+
+@media (prefers-reduced-motion: reduce) {
+	.menu,
+	.menu--open,
+	.menu__aside {
+		transition: none;
+	}
+}
 </style>

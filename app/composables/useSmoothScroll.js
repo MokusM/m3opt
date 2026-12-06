@@ -8,7 +8,7 @@ const tick = (time) => lenis.raf(time * 1000)
 
 export const useSmoothScroll = () => {
 	const initScroll = () => {
-		if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+		if (useReducedMotion()) {
 			return
 		}
 		lenis = new Lenis()

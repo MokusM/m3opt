@@ -135,6 +135,13 @@ onKeyStroke('Escape', () => {
 	opacity: 0;
 }
 
+@media (prefers-reduced-motion: reduce) {
+	.popup-enter-active,
+	.popup-leave-active {
+		transition: none;
+	}
+}
+
 @media screen and (max-width: 1023px) {
 	.popup__window--wide,
 	.popup__window--policy {

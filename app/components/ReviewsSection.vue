@@ -17,7 +17,7 @@ let textSwiper = null
 onMounted(() => {
 	avatarsSwiper = new Swiper(avatarsSlider.value, {
 		loop: true,
-		speed: 300,
+		speed: useReducedMotion() ? 0 : 300,
 		slidesPerView: 5,
 		centeredSlides: true,
 		slideToClickedSlide: true,
@@ -25,7 +25,7 @@ onMounted(() => {
 	textSwiper = new Swiper(textSlider.value, {
 		modules: [Navigation, EffectFade],
 		loop: true,
-		speed: 300,
+		speed: useReducedMotion() ? 0 : 300,
 		effect: 'fade',
 		fadeEffect: { crossFade: true },
 		autoHeight: true,

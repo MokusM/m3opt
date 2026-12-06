@@ -21,7 +21,7 @@ const finish = () => {
 
 onMounted(() => {
 	const { lockScroll, unlockScroll } = useSmoothScroll()
-	if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+	if (useReducedMotion()) {
 		isLoaded.value = true
 		isHidden.value = true
 		return

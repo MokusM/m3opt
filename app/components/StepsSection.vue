@@ -10,7 +10,7 @@ let swiper = null
 const toggleSlider = (value) => {
 	if (value && !swiper) {
 		swiper = new Swiper(slider.value, {
-			speed: 300,
+			speed: useReducedMotion() ? 0 : 300,
 			slidesPerView: 'auto',
 			breakpoints: {
 				0: { centeredSlides: true },
@@ -356,6 +356,14 @@ useDesktopAnimation(section, () => {
 			font-size: 14px;
 			line-height: 18px;
 		}
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.steps__card::before,
+	.steps__count,
+	.steps__image img {
+		transition: none;
 	}
 }
 </style>

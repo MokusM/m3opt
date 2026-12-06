@@ -26,7 +26,7 @@ onMounted(() => {
 	swiper = new Swiper(slider.value, {
 		modules: [Navigation, Pagination],
 		loop: true,
-		speed: 300,
+		speed: useReducedMotion() ? 0 : 300,
 		slidesPerView: 'auto',
 		centeredSlides: true,
 		watchSlidesProgress: true,
