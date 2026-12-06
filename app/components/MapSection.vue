@@ -6,17 +6,47 @@ import { mapIcon, mapTitle, mapText, mapButton, mapLegend, regionNames, ports, s
 
 const { openPopup } = usePopup()
 const section = ref(null)
+const markersList = ref(null)
 const activeMarker = ref('')
-
-const toggleMarker = (key) => {
-	activeMarker.value = activeMarker.value === key ? '' : key
-}
+const isPinned = ref(false)
+const isDesktop = useMediaQuery('(min-width: 1024px)')
 
 const closeMarker = () => {
 	activeMarker.value = ''
+	isPinned.value = false
 }
 
-onKeyStroke('Escape', closeMarker)
+const toggleMarker = (key) => {
+	if (activeMarker.value === key && isPinned.value) {
+		closeMarker()
+		return
+	}
+	activeMarker.value = key
+	isPinned.value = true
+}
+
+const showMarker = (key, event) => {
+	if (event.pointerType === 'mouse' && isDesktop.value && !isPinned.value) {
+		activeMarker.value = key
+	}
+}
+
+const hideMarker = (key, event) => {
+	if (event.pointerType === 'mouse' && !isPinned.value && activeMarker.value === key) {
+		activeMarker.value = ''
+	}
+}
+
+onKeyStroke('Escape', () => {
+	if (!activeMarker.value) {
+		return
+	}
+	const marker = document.activeElement?.closest('.map-marker')
+	closeMarker()
+	marker?.querySelector('.map-marker__button')?.focus()
+})
+
+onClickOutside(markersList, closeMarker)
 
 useDesktopAnimation(section, () => {
 	revealTitle(section.value.querySelector('.section-title__heading'))
@@ -57,8 +87,8 @@ useDesktopAnimation(section, () => {
 									{{ name.text }}
 								</text>
 							</svg>
-							<div v-if="activeMarker" class="map__mask" @click="closeMarker"></div>
-							<ul class="map__markers">
+							<div v-if="activeMarker" class="map__mask"></div>
+							<ul ref="markersList" class="map__markers">
 								<MapMarker
 									v-for="(port, index) in ports"
 									:key="`port-${index}`"
@@ -67,6 +97,8 @@ useDesktopAnimation(section, () => {
 									type="port"
 									:is-active="activeMarker === `port-${index}`"
 									@toggle="toggleMarker(`port-${index}`)"
+									@show="showMarker(`port-${index}`, $event)"
+									@hide="hideMarker(`port-${index}`, $event)"
 									@close="closeMarker"
 								/>
 								<MapMarker
@@ -77,6 +109,8 @@ useDesktopAnimation(section, () => {
 									type="stock"
 									:is-active="activeMarker === `stock-${index}`"
 									@toggle="toggleMarker(`stock-${index}`)"
+									@show="showMarker(`stock-${index}`, $event)"
+									@hide="hideMarker(`stock-${index}`, $event)"
 									@close="closeMarker"
 								/>
 							</ul>

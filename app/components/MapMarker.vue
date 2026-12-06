@@ -19,11 +19,17 @@ const props = defineProps({
 	},
 })
 
-defineEmits(['toggle', 'close'])
+const emit = defineEmits(['toggle', 'close', 'show', 'hide'])
 
 const isPort = computed(() => props.type === 'port')
 const address = computed(() => [props.marker.city, ...(isPort.value ? portAddress : stockAddress)])
 const phone = phones[0]
+const button = ref(null)
+
+const close = () => {
+	emit('close')
+	button.value.focus({ preventScroll: true })
+}
 const mapLink = computed(() => `${mapSearchLink}${encodeURIComponent(`${props.marker.city}, ${mapCountry}`)}`)
 </script>
 
@@ -32,8 +38,11 @@ const mapLink = computed(() => `${mapSearchLink}${encodeURIComponent(`${props.ma
 		class="map-marker"
 		:class="[`map-marker--${type}`, { 'map-marker--active': isActive }]"
 		:style="{ left: marker.left, top: marker.top }"
+		@pointerenter="$emit('show', $event)"
+		@pointerleave="$emit('hide', $event)"
 	>
 		<button
+			ref="button"
 			type="button"
 			class="map-marker__button"
 			:aria-label="`${isPort ? labels.port : labels.stock}: ${address.join(', ')}`"
@@ -62,7 +71,7 @@ const mapLink = computed(() => `${mapSearchLink}${encodeURIComponent(`${props.ma
 				</div>
 			</div>
 			<div class="map-marker__buttons">
-				<button type="button" class="map-marker__close" :aria-label="closeText" @click="$emit('close')"></button>
+				<button type="button" class="map-marker__close" :aria-label="closeText" @click="close"></button>
 				<a v-if="!isPort && marker.hasPhone" :href="phone.link" class="map-marker__phone map-marker__phone--inline">
 					<i class="map-marker__phone-icon icon-phone"></i>
 					{{ phone.text }}
@@ -255,14 +264,11 @@ const mapLink = computed(() => `${mapSearchLink}${encodeURIComponent(`${props.ma
 	}
 }
 
-@include desktop {
-	.map-marker:hover,
-	.map-marker:focus-within {
-		z-index: 8;
+.map-marker--active {
+	z-index: 8;
 
-		.map-marker__tooltip {
-			display: block;
-		}
+	.map-marker__tooltip {
+		display: block;
 	}
 }
 
@@ -270,14 +276,6 @@ const mapLink = computed(() => `${mapSearchLink}${encodeURIComponent(`${props.ma
 	.map-marker {
 		&__tooltip {
 			bottom: 50%;
-		}
-
-		&--active {
-			z-index: 8;
-
-			.map-marker__tooltip {
-				display: block;
-			}
 		}
 
 		&__close {
