@@ -1,4 +1,4 @@
-export const footerContactsTitle = "Оберіть зручний для себе зв'язок"
+export const footerContactsTitle = "Оберіть зручний спосіб зв'язку"
 
 export const subscribeTitle = 'Підписатися на новини та акції'
 

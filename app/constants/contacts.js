@@ -1,4 +1,4 @@
-export const contactsTitle = "На зв'язку 24\\7"
+export const contactsTitle = "На зв'язку 24/7"
 
 export const phones = [
 	{ icon: 'icon-kyivstar', text: '000-000-000-0', link: 'tel:+380000000000' },
