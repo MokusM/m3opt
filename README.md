@@ -21,6 +21,12 @@ npm run dev
 
 Dev-сервер відкривається на `http://localhost:5181`.
 
+Перевірка коду — ESLint (`@nuxt/eslint`, конфіг у `eslint.config.mjs`):
+
+```powershell
+npm run lint
+```
+
 Статична збірка в `.output/public`:
 
 ```powershell
@@ -136,7 +142,7 @@ app/
   assets/images        картинки з оригіналу, WebP і запасні PNG/JPG
   assets/scss          _helpers.scss (змінні, міксини), main.scss (шрифти, іконки, скидання)
   components           секції й дрібні компоненти
-  composables          useSmoothScroll, usePopup, useDesktopAnimation, usePhoneMask
+  composables          useSmoothScroll, usePopup, useDesktopAnimation, usePhoneMask, useReducedMotion
   constants            тексти, контакти, дані карти
   plugins              реєстрація ScrollTrigger
 case/                  знімки для кейсу в портфоліо
