@@ -19,7 +19,7 @@ const openFromMenu = (name) => {
 </script>
 
 <template>
-	<nav class="menu" :class="{ 'menu--open': isMenuOpen }" :inert="!isMenuOpen" :aria-label="labels.siteMenu">
+	<nav class="menu" :class="{ 'menu--open': isMenuOpen }" data-lenis-prevent :inert="!isMenuOpen" :aria-label="labels.siteMenu">
 		<div class="menu__buttons">
 			<BaseButton tag="a" :href="telegramLink" target="_blank" theme="round" icon="icon-telegram" :aria-label="labels.telegram" />
 			<BaseButton class="menu__callback" icon="icon-phone" @click="openFromMenu('callback')">{{ callbackText }}</BaseButton>
@@ -290,7 +290,8 @@ const openFromMenu = (name) => {
 	.menu {
 		height: 100vh;
 		height: 100dvh;
-		overflow: auto;
+		overflow-y: auto;
+		overscroll-behavior: contain;
 		flex-direction: column;
 
 		&__aside {

@@ -66,6 +66,7 @@ onKeyStroke('Escape', () => {
 	z-index: 8010;
 	background: rgba(0, 0, 0, 0.45);
 	overflow: auto;
+	overscroll-behavior: contain;
 	display: flex;
 	padding: 20px;
 
