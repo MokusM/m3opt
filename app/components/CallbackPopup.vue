@@ -11,6 +11,7 @@ const phoneInput = ref(null)
 
 const onPhoneInput = (event) => {
 	phone.value = formatPhone(event.target.value)
+	event.target.value = phone.value
 	event.target.setCustomValidity('')
 }
 

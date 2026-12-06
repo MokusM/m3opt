@@ -1,6 +1,13 @@
 export const usePhoneMask = () => {
 	const formatPhone = (value) => {
-		const digits = value.replace(/\D/g, '').replace(/^38/, '').slice(0, 10)
+		let digits = value.replace(/\D/g, '')
+		if (value.trim().startsWith('+38')) {
+			digits = digits.slice(2)
+		}
+		if (digits.startsWith('380')) {
+			digits = digits.slice(2)
+		}
+		digits = digits.slice(0, 10)
 		if (!digits) {
 			return ''
 		}
