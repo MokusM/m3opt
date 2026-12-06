@@ -44,7 +44,7 @@ useDesktopAnimation(section, () => {
 			<div ref="slider" class="swiper steps__swiper">
 				<ol class="swiper-wrapper steps__list">
 					<li v-for="(step, index) in steps" :key="`step-${index}`" class="swiper-slide steps__item">
-						<div class="steps__card">
+						<div class="steps__card" :tabindex="isMobile ? undefined : 0">
 							<div class="steps__count">{{ step.count }}</div>
 							<div class="steps__image">
 								<picture>
@@ -158,12 +158,31 @@ useDesktopAnimation(section, () => {
 		font-size: 18px;
 		line-height: 23px;
 		color: #acacac;
-		display: none;
 	}
 }
 
 @include desktop {
-	.steps__card:hover {
+	.steps__card {
+		outline: none;
+
+		&:focus-visible {
+			outline: 2px solid $color-orange;
+			outline-offset: 3px;
+		}
+	}
+
+	.steps__text {
+		position: absolute;
+		width: 1px;
+		height: 1px;
+		margin: -1px;
+		overflow: hidden;
+		clip: rect(0 0 0 0);
+		white-space: nowrap;
+	}
+
+	.steps__card:hover,
+	.steps__card:focus-visible {
 		.steps__image img {
 			transform: scale(1.2);
 		}
@@ -175,7 +194,13 @@ useDesktopAnimation(section, () => {
 		}
 
 		.steps__text {
-			display: block;
+			position: static;
+			width: auto;
+			height: auto;
+			margin: 0;
+			overflow: visible;
+			clip: auto;
+			white-space: normal;
 		}
 
 		&::before {
@@ -266,7 +291,6 @@ useDesktopAnimation(section, () => {
 		}
 
 		&__text {
-			display: block;
 			font-size: 12px;
 			line-height: 15px;
 			color: #cdcdcd;
