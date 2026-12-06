@@ -10,6 +10,12 @@ const markersList = ref(null)
 const activeMarker = ref('')
 const isPinned = ref(false)
 const isDesktop = useMediaQuery('(min-width: 1024px)')
+const currentMarker = ref(0)
+const arrowSteps = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 }
+const markers = [
+	...ports.map((marker, index) => ({ ...marker, type: 'port', key: `port-${index}` })),
+	...stocks.map((marker, index) => ({ ...marker, type: 'stock', key: `stock-${index}` })),
+]
 
 const closeMarker = () => {
 	activeMarker.value = ''
@@ -47,6 +53,40 @@ onKeyStroke('Escape', () => {
 })
 
 onClickOutside(markersList, closeMarker)
+
+const getMarkerButtons = () => [...markersList.value.querySelectorAll('.map-marker__button')]
+
+const onMarkersFocus = (event) => {
+	const index = getMarkerButtons().indexOf(event.target)
+	if (index >= 0) {
+		currentMarker.value = index
+	}
+}
+
+const onMarkersKeydown = (event) => {
+	const buttons = getMarkerButtons()
+	const index = buttons.indexOf(event.target)
+	if (index < 0) {
+		return
+	}
+	let next = null
+	if (event.key in arrowSteps) {
+		next = (index + arrowSteps[event.key] + buttons.length) % buttons.length
+	}
+	if (event.key === 'Home') {
+		next = 0
+	}
+	if (event.key === 'End') {
+		next = buttons.length - 1
+	}
+	if (next === null) {
+		return
+	}
+	event.preventDefault()
+	closeMarker()
+	currentMarker.value = next
+	buttons[next].focus()
+}
 
 useDesktopAnimation(section, () => {
 	revealTitle(section.value.querySelector('.section-title__heading'))
@@ -88,29 +128,24 @@ useDesktopAnimation(section, () => {
 								</text>
 							</svg>
 							<div v-if="activeMarker" class="map__mask"></div>
-							<ul ref="markersList" class="map__markers">
+							<ul
+								ref="markersList"
+								class="map__markers"
+								:aria-label="labels.mapMarkers"
+								@focusin="onMarkersFocus"
+								@keydown="onMarkersKeydown"
+							>
 								<MapMarker
-									v-for="(port, index) in ports"
-									:key="`port-${index}`"
-									:marker="port"
-									:data-delay="port.delay"
-									type="port"
-									:is-active="activeMarker === `port-${index}`"
-									@toggle="toggleMarker(`port-${index}`)"
-									@show="showMarker(`port-${index}`, $event)"
-									@hide="hideMarker(`port-${index}`, $event)"
-									@close="closeMarker"
-								/>
-								<MapMarker
-									v-for="(stock, index) in stocks"
-									:key="`stock-${index}`"
-									:marker="stock"
-									:data-delay="stock.delay"
-									type="stock"
-									:is-active="activeMarker === `stock-${index}`"
-									@toggle="toggleMarker(`stock-${index}`)"
-									@show="showMarker(`stock-${index}`, $event)"
-									@hide="hideMarker(`stock-${index}`, $event)"
+									v-for="(marker, index) in markers"
+									:key="marker.key"
+									:marker="marker"
+									:data-delay="marker.delay"
+									:type="marker.type"
+									:is-current="index === currentMarker"
+									:is-active="activeMarker === marker.key"
+									@toggle="toggleMarker(marker.key)"
+									@show="showMarker(marker.key, $event)"
+									@hide="hideMarker(marker.key, $event)"
 									@close="closeMarker"
 								/>
 							</ul>

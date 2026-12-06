@@ -17,6 +17,10 @@ const props = defineProps({
 		type: Boolean,
 		default: false,
 	},
+	isCurrent: {
+		type: Boolean,
+		default: false,
+	},
 })
 
 const emit = defineEmits(['toggle', 'close', 'show', 'hide'])
@@ -45,6 +49,7 @@ const mapLink = computed(() => `${mapSearchLink}${encodeURIComponent(`${props.ma
 			ref="button"
 			type="button"
 			class="map-marker__button"
+			:tabindex="isCurrent ? 0 : -1"
 			:aria-label="`${isPort ? labels.port : labels.stock}: ${address.join(', ')}`"
 			:aria-expanded="isActive"
 			@click="$emit('toggle')"
