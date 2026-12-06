@@ -171,7 +171,7 @@ const openFromMenu = (name) => {
 	&__footer-title {
 		font-size: 18px;
 		line-height: 25px;
-		color: #3c3c3c;
+		color: $color-muted;
 		margin-bottom: 27px;
 		text-align: center;
 	}

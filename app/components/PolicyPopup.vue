@@ -47,7 +47,7 @@ import { policyTitle, policyText } from '~/constants/policy'
 	&__text {
 		font-size: 18px;
 		line-height: 23px;
-		color: $color-text;
+		color: $color-muted;
 
 		& + & {
 			margin-top: 23px;

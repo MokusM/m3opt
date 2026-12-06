@@ -89,7 +89,7 @@ const { scrollTo } = useSmoothScroll()
 	&__title {
 		font-size: 18px;
 		line-height: 25px;
-		color: #3c3c3c;
+		color: $color-muted;
 		margin-bottom: 27px;
 	}
 
@@ -143,7 +143,7 @@ const { scrollTo } = useSmoothScroll()
 		font-family: $font-base;
 		font-size: 12px;
 		line-height: 17px;
-		color: #383838;
+		color: $color-muted;
 	}
 
 	&__link {
