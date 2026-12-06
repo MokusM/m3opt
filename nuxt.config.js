@@ -1,6 +1,6 @@
 export default defineNuxtConfig({
 	compatibilityDate: '2026-11-01',
-	modules: ['@vueuse/nuxt'],
+	modules: ['@vueuse/nuxt', '@nuxt/eslint'],
 	css: ['lenis/dist/lenis.css', 'swiper/css', 'swiper/css/effect-fade', '~/assets/scss/main.scss'],
 	app: {
 		head: {
