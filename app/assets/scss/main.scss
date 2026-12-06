@@ -137,6 +137,7 @@ html {
 	-webkit-text-size-adjust: none;
 	text-size-adjust: none;
 	background-color: $color-bg;
+	scrollbar-color: $color-text $color-bg;
 }
 
 body {
@@ -150,8 +151,6 @@ body {
 	overscroll-behavior: none;
 	-webkit-font-smoothing: antialiased;
 	-moz-osx-font-smoothing: grayscale;
-
-	@include hide-scrollbar;
 }
 
 h1,
