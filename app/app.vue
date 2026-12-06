@@ -5,9 +5,11 @@ import logo from '~/assets/images/lg-logo.webp'
 import logoMobile from '~/assets/images/lg-logo-mobile.webp'
 
 const { initScroll, destroyScroll } = useSmoothScroll()
+const { baseURL } = useRuntimeConfig().app
 
 useHead({
 	link: [
+		{ rel: 'icon', type: 'image/svg+xml', href: `${baseURL}favicon.svg` },
 		{ rel: 'preload', as: 'image', href: texture, fetchpriority: 'high' },
 		{ rel: 'preload', as: 'image', href: logo, media: '(min-width: 768px)' },
 		{ rel: 'preload', as: 'image', href: logoMobile, media: '(max-width: 767px)' },
