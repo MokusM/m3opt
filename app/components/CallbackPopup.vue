@@ -51,7 +51,7 @@ const submitForm = () => {
 				/>
 			</label>
 			<div class="callback__buttons">
-				<BaseButton class="callback__telegram" tag="a" :href="telegramLink" target="_blank" icon="icon-telegram" size="large">
+				<BaseButton class="callback__telegram" tag="a" :href="telegramLink" target="_blank" rel="noopener" icon="icon-telegram" size="large">
 					{{ telegramText }}
 				</BaseButton>
 				<BaseButton tag="button" type="submit" theme="red" size="large">{{ callbackPopup.button }}</BaseButton>

@@ -27,7 +27,7 @@ usePageIntro(header, () => {
 					</a>
 				</li>
 			</ul>
-			<BaseButton class="header__telegram" tag="a" :href="telegramLink" target="_blank" theme="round" icon="icon-telegram" :aria-label="labels.telegram" />
+			<BaseButton class="header__telegram" tag="a" :href="telegramLink" target="_blank" rel="noopener" theme="round" icon="icon-telegram" :aria-label="labels.telegram" />
 			<BaseButton class="header__callback" icon="icon-phone" @click="openPopup('callback')">{{ callbackText }}</BaseButton>
 			<button
 				type="button"

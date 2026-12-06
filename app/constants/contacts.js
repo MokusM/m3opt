@@ -5,7 +5,7 @@ export const phones = [
 	{ icon: 'icon-lifecell', text: '000-00-00-000', link: 'tel:+380000000000' },
 ]
 
-export const telegramLink = '#'
+export const telegramLink = 'https://t.me/+380000000000'
 
 export const telegramText = 'Telegram'
 

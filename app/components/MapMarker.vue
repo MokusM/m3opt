@@ -1,6 +1,6 @@
 <script setup>
 import { labels } from '~/constants/labels'
-import { portAddress, stockAddress, mapShowText } from '~/constants/map'
+import { portAddress, stockAddress, mapShowText, mapSearchLink, mapCountry } from '~/constants/map'
 import { phones } from '~/constants/contacts'
 import { closeText } from '~/constants/popups'
 
@@ -24,6 +24,7 @@ defineEmits(['toggle', 'close'])
 const isPort = computed(() => props.type === 'port')
 const address = computed(() => [props.marker.city, ...(isPort.value ? portAddress : stockAddress)])
 const phone = phones[0]
+const mapLink = computed(() => `${mapSearchLink}${encodeURIComponent(`${props.marker.city}, ${mapCountry}`)}`)
 </script>
 
 <template>
@@ -66,7 +67,7 @@ const phone = phones[0]
 					<i class="map-marker__phone-icon icon-phone"></i>
 					{{ phone.text }}
 				</a>
-				<BaseButton tag="a" href="#" class="map-marker__show" theme="grey" @click.prevent>{{ mapShowText }}</BaseButton>
+				<BaseButton tag="a" :href="mapLink" target="_blank" rel="noopener" class="map-marker__show" theme="grey">{{ mapShowText }}</BaseButton>
 				<BaseButton
 					v-if="isPort"
 					tag="a"

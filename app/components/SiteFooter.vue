@@ -18,7 +18,7 @@ const { scrollTo } = useSmoothScroll()
 				<div class="footer__col footer__col--buttons">
 					<div class="footer__title">{{ footerContactsTitle }}</div>
 					<BaseButton class="footer__button" icon="icon-phone" size="large" @click="openPopup('callback')">{{ callbackText }}</BaseButton>
-					<BaseButton class="footer__button footer__button--telegram" tag="a" :href="telegramLink" target="_blank" icon="icon-telegram" size="large" :aria-label="labels.telegram">
+					<BaseButton class="footer__button footer__button--telegram" tag="a" :href="telegramLink" target="_blank" rel="noopener" icon="icon-telegram" size="large" :aria-label="labels.telegram">
 						{{ telegramText }}
 					</BaseButton>
 				</div>

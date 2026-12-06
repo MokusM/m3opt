@@ -10,6 +10,10 @@ export const mapButton = "Зв'язатися з нами"
 
 export const mapShowText = 'Показати на карті'
 
+export const mapSearchLink = 'https://www.google.com/maps/search/?api=1&query='
+
+export const mapCountry = 'Україна'
+
 export const portAddress = ['Вул. Прикладна 36']
 
 export const stockAddress = ['вул. Прикладна', 'будинок 10-а']
