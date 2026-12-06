@@ -8,7 +8,8 @@
 		"generate": "nuxt generate",
 		"preview": "nuxt preview --port 5181",
 		"postinstall": "nuxt prepare",
-		"lint": "eslint ."
+		"lint": "eslint .",
+		"subset-fonts": "node scripts/subset-fonts.mjs"
 	},
 	"dependencies": {
 		"@vueuse/core": "^15.1.0",
@@ -22,6 +23,7 @@
 	"devDependencies": {
 		"@nuxt/eslint": "^1.17.0",
 		"eslint": "^9.39.5",
-		"sass-embedded": "^1.108.2"
+		"sass-embedded": "^1.108.2",
+		"subset-font": "^2.10.0"
 	}
 }
