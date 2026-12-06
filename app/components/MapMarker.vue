@@ -118,6 +118,17 @@ const mapLink = computed(() => `${mapSearchLink}${encodeURIComponent(`${props.ma
 	&--stock &__button {
 		color: #484848;
 		font-size: 18px;
+		position: relative;
+
+		&::before {
+			content: '';
+			position: absolute;
+			left: 50%;
+			top: 50%;
+			width: 36px;
+			height: 36px;
+			transform: translate(-50%, -50%);
+		}
 	}
 
 	&--port:hover &__button {
