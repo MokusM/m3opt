@@ -19,17 +19,32 @@ const props = defineProps({
 const { activePopup, closePopup } = usePopup()
 const dialog = ref(null)
 const isOpen = computed(() => activePopup.value === props.name)
-let lastFocus = null
+const focusableSelector = 'a[href], button:not([disabled]), input:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])'
 
 watch(isOpen, async (value) => {
 	if (value) {
-		lastFocus = document.activeElement
 		await nextTick()
 		dialog.value?.focus()
+	}
+})
+
+const trapFocus = (event) => {
+	const items = [...dialog.value.querySelectorAll(focusableSelector)].filter((item) => item.getClientRects().length)
+	if (!items.length) {
 		return
 	}
-	lastFocus?.focus?.()
-})
+	const first = items[0]
+	const last = items[items.length - 1]
+	if (event.shiftKey && (document.activeElement === first || document.activeElement === dialog.value)) {
+		event.preventDefault()
+		last.focus()
+		return
+	}
+	if (!event.shiftKey && document.activeElement === last) {
+		event.preventDefault()
+		first.focus()
+	}
+}
 
 onKeyStroke('Escape', () => {
 	if (isOpen.value) {
@@ -50,6 +65,7 @@ onKeyStroke('Escape', () => {
 					aria-modal="true"
 					:aria-label="label"
 					tabindex="-1"
+					@keydown.tab="trapFocus"
 				>
 					<button type="button" class="popup__close" :aria-label="closeText" @click="closePopup"></button>
 					<slot />

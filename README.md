@@ -39,7 +39,7 @@ $env:NUXT_APP_BASE_URL = '/m3opt/'; npm run generate
 | Поява під прокрутку | класи `is-inview` від Locomotive і CSS-переходи | GSAP 3.15 і ScrollTrigger через `gsap.matchMedia` |
 | Анімація першого екрана | CSS-анімації з затримками | таймлайн GSAP після прелоадера, ті самі тривалості й затримки |
 | Слайдери | Slick | Swiper 14 |
-| Попапи | Fancybox 2 | власний `PopupWindow.vue`: `Teleport`, `Transition`, Esc, повернення фокуса |
+| Попапи | Fancybox 2 | власний `PopupWindow.vue`: `Teleport`, `Transition`, Esc, пастка фокуса (Tab ходить по колу, решта сторінки `inert`), повернення фокуса |
 | Свій скролбар у політиці | mCustomScrollbar | звичайна прокрутка, скролбар стилізовано CSS |
 | Зірки рейтингу | jQuery-плагін | кнопки з `role="radio"` у `ReviewPopup.vue` |
 | Помічники | — | VueUse: `useMediaQuery`, `useIntersectionObserver`, `onKeyStroke`, `useLocalStorage` |
