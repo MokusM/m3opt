@@ -12,7 +12,7 @@
 
 ## Запуск
 
-Потрібен Node 22 або новіший. На цьому комп'ютері — `C:\Users\admin\AppData\Local\nvm\v24.13.1\node.exe` (версію через `nvm` не перемикати).
+Потрібен Node 22 або новіший.
 
 ```powershell
 npm install
