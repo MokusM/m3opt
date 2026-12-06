@@ -23,6 +23,7 @@ export default defineNuxtConfig({
 				{ property: 'og:locale', content: 'uk_UA' },
 				{ name: 'twitter:card', content: 'summary_large_image' },
 			],
+			noscript: [{ innerHTML: '<style>.preloader{display:none!important}</style>' }],
 		},
 	},
 	vite: {

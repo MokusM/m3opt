@@ -129,4 +129,10 @@ onMounted(() => {
 		width: calc(100% - 60px);
 	}
 }
+
+@media (prefers-reduced-motion: reduce) {
+	.preloader {
+		display: none;
+	}
+}
 </style>
