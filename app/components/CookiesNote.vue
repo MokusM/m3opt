@@ -7,11 +7,13 @@ const isShown = useLocalStorage('cookies-note-shown', false)
 const isVisible = ref(false)
 const note = ref(null)
 
+const accept = () => {
+	isShown.value = true
+	isVisible.value = false
+}
+
 onMounted(() => {
-	if (!isShown.value) {
-		isShown.value = true
-		isVisible.value = true
-	}
+	isVisible.value = !isShown.value
 })
 
 usePageIntro(note, () => {
@@ -27,7 +29,7 @@ usePageIntro(note, () => {
 			{{ cookies.textStart }}<button type="button" class="cookies-note__link" @click="openPopup('policy')">{{ cookies.link }}</button
 			>{{ cookies.textEnd }}
 		</div>
-		<BaseButton class="cookies-note__button" theme="red" size="large" @click="isVisible = false">{{ cookies.button }}</BaseButton>
+		<BaseButton class="cookies-note__button" theme="red" size="large" @click="accept">{{ cookies.button }}</BaseButton>
 	</div>
 </template>
 
