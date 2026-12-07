@@ -22,8 +22,22 @@ export const usePageIntro = (scope, setup) => {
 			isLoaded,
 			(value) => {
 				if (value && !media) {
+					let isPlayed = false
 					media = gsap.matchMedia()
-					media.add(desktopQuery, setup, scope.value)
+					media.add(
+						desktopQuery,
+						(context) => {
+							setup()
+							if (isPlayed) {
+								context
+									.getTweens()
+									.filter((tween) => tween.duration() && !tween.scrollTrigger)
+									.forEach((tween) => tween.progress(1))
+							}
+						},
+						scope.value
+					)
+					isPlayed = true
 				}
 			},
 			{ immediate: true }
