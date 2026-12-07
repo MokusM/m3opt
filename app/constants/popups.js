@@ -21,6 +21,8 @@ export const thanksPopups = [
 	{ name: 'subscribe-thanks', isWide: false, title: ['Дякуємо за підписку! Триматимемо', 'Вас у курсі новин', 'та акцій'] },
 ]
 
+export const thanksNote = 'Це демо: форма нікуди не надсилає дані'
+
 export const thanksButton = 'На головну'
 
 export const closeText = 'Закрити'

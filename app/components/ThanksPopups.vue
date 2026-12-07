@@ -1,5 +1,5 @@
 <script setup>
-import { thanksPopups, thanksButton } from '~/constants/popups'
+import { thanksPopups, thanksNote, thanksButton } from '~/constants/popups'
 
 const { closePopup } = usePopup()
 </script>
@@ -15,6 +15,7 @@ const { closePopup } = usePopup()
 		<PopupIcon icon="icon-like" />
 		<PopupTitle :lines="popup.title" />
 		<div class="thanks">
+			<p class="thanks__note">{{ thanksNote }}</p>
 			<BaseButton class="thanks__button" theme="light" size="large" @click="closePopup">{{ thanksButton }}</BaseButton>
 		</div>
 	</PopupWindow>
@@ -23,6 +24,12 @@ const { closePopup } = usePopup()
 <style scoped lang="scss">
 .thanks {
 	text-align: center;
+
+	&__note {
+		font-size: 16px;
+		line-height: 22px;
+		color: $color-muted;
+	}
 
 	&__button {
 		margin-top: 29px;

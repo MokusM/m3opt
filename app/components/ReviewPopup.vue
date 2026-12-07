@@ -12,24 +12,32 @@ const avatar = ref('')
 
 const shownRating = computed(() => hoverRating.value || rating.value)
 
+const clearAvatar = () => {
+	if (avatar.value) {
+		URL.revokeObjectURL(avatar.value)
+	}
+	avatar.value = ''
+}
+
 const onAvatarChange = (event) => {
 	const file = event.target.files[0]
 	if (!file) {
 		return
 	}
-	if (avatar.value) {
-		URL.revokeObjectURL(avatar.value)
-	}
+	clearAvatar()
 	avatar.value = URL.createObjectURL(file)
 }
 
-const submitForm = () => {
+const submitForm = (event) => {
+	event.target.reset()
 	name.value = ''
 	text.value = ''
 	rating.value = 0
-	avatar.value = ''
+	clearAvatar()
 	openPopup('review-thanks')
 }
+
+onBeforeUnmount(clearAvatar)
 </script>
 
 <template>
