@@ -8,6 +8,6 @@ export const policyLink = 'Політика конфіденційності'
 
 export const copyright = 'Демо: ремастер власного лендингу 2021 року, контакти вигадані'
 
-export const developerText = 'Дизайн і розробка QBETA'
+export const developerText = 'Дизайн і розробка Studio M3'
 
 export const developerLink = '#'
