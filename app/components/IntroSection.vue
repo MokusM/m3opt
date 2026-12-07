@@ -118,7 +118,7 @@ usePageIntro(intro, () => {
 		transition: color 0.2s linear;
 
 		&:hover {
-			color: #ff3407;
+			color: $color-red-light;
 		}
 	}
 
@@ -208,7 +208,7 @@ usePageIntro(intro, () => {
 		&__title {
 			font-size: 28px;
 			line-height: 39px;
-			text-shadow: 0 4px 18px rgba(0, 0, 0, 0.25);
+			text-shadow: $text-shadow;
 			max-width: 489px;
 		}
 

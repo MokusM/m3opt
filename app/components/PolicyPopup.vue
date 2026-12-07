@@ -27,14 +27,14 @@ import { policyTitle, policyText } from '~/constants/policy'
 		overflow-y: auto;
 		padding-right: 50px;
 		scrollbar-width: thin;
-		scrollbar-color: $color-white #242424;
+		scrollbar-color: $color-white $color-panel;
 
 		&::-webkit-scrollbar {
 			width: 6px;
 		}
 
 		&::-webkit-scrollbar-track {
-			background: #242424;
+			background: $color-panel;
 			border-radius: 52px;
 		}
 

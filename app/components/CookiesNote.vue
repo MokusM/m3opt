@@ -54,7 +54,7 @@ usePageIntro(note, () => {
 	&__text {
 		font-size: 16px;
 		line-height: 22px;
-		color: #d8d8d8;
+		color: $color-text-light;
 		flex: 1;
 	}
 

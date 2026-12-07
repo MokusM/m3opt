@@ -193,7 +193,7 @@ useDesktopAnimation(section, () => {
 	}
 
 	&__star {
-		color: rgba(255, 255, 255, 0.38);
+		color: $color-white-dim;
 		font-size: 22px;
 
 		&--active {

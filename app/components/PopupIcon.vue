@@ -24,7 +24,7 @@ defineProps({
 	display: flex;
 	align-items: center;
 	justify-content: center;
-	color: #ff3407;
+	color: $color-red-light;
 	font-size: 57px;
 
 	.icon-like {

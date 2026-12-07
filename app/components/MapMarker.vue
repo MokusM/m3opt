@@ -116,7 +116,7 @@ const mapLink = computed(() => `${mapSearchLink}${encodeURIComponent(`${props.ma
 	}
 
 	&--stock &__button {
-		color: #484848;
+		color: $color-gray-dark;
 		font-size: 18px;
 		position: relative;
 
@@ -145,7 +145,7 @@ const mapLink = computed(() => `${mapSearchLink}${encodeURIComponent(`${props.ma
 		left: 50%;
 		width: 330px;
 		margin-left: -165px;
-		background: linear-gradient(250.44deg, #2f2f2f 0%, #242424 99.15%);
+		background: linear-gradient(250.44deg, #2f2f2f 0%, $color-panel 99.15%);
 		box-shadow: 0 4px 40px rgba(0, 0, 0, 0.5);
 		border-radius: 30px;
 		padding: 30px 28px 33px 29px;
@@ -176,7 +176,7 @@ const mapLink = computed(() => `${mapSearchLink}${encodeURIComponent(`${props.ma
 		display: flex;
 		align-items: center;
 		justify-content: center;
-		background: #000;
+		background: $color-black;
 		border-radius: 50%;
 		margin-top: 6px;
 		font-size: 17px;
@@ -206,7 +206,7 @@ const mapLink = computed(() => `${mapSearchLink}${encodeURIComponent(`${props.ma
 		font-weight: 500;
 		font-size: 16px;
 		line-height: 22px;
-		color: #959595;
+		color: $color-gray;
 		display: flex;
 		align-items: center;
 		gap: 12px;
@@ -237,7 +237,7 @@ const mapLink = computed(() => `${mapSearchLink}${encodeURIComponent(`${props.ma
 	}
 
 	&--stock &__buttons {
-		background: #242424;
+		background: $color-panel;
 		border-radius: 26px;
 		width: 199px;
 		margin: 0 auto;

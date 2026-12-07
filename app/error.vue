@@ -78,7 +78,7 @@ useHead({
 		margin-bottom: 48px;
 		font-size: 18px;
 		line-height: 23px;
-		color: #a4a4a4;
+		color: $color-silver;
 	}
 }
 

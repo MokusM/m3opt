@@ -113,12 +113,12 @@ useDesktopAnimation(section, () => {
 		height: 80px;
 		background: $color-white;
 		border: 6px solid $color-bg;
-		box-shadow: 0 0 46px #000000;
+		box-shadow: 0 0 46px $color-black;
 		border-radius: 50%;
 		font-weight: bold;
 		font-size: 29px;
 		line-height: 65px;
-		color: #000000;
+		color: $color-black;
 		text-align: center;
 		transition: all 0.3s;
 	}

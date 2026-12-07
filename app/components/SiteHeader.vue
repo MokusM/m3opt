@@ -70,7 +70,7 @@ usePageIntro(header, () => {
 	top: 0;
 	width: 100%;
 	min-width: $min-width;
-	background: rgba(0, 0, 0, 0.6);
+	background: $color-overlay;
 	backdrop-filter: blur(20px);
 	padding: 15px 0;
 	z-index: 1000;
@@ -107,7 +107,7 @@ usePageIntro(header, () => {
 		font-weight: 500;
 		font-size: 14px;
 		line-height: 19px;
-		color: #a4a4a4;
+		color: $color-silver;
 		margin-right: 42px;
 
 		&:last-child {
@@ -193,11 +193,11 @@ usePageIntro(header, () => {
 		}
 
 		.icon-kyivstar {
-			color: #00a0ff;
+			color: $color-kyivstar;
 		}
 
 		.icon-lifecell {
-			color: #ffc30b;
+			color: $color-lifecell;
 		}
 	}
 }

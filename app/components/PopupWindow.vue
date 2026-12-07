@@ -125,7 +125,7 @@ onKeyStroke('Escape', () => {
 			left: -2px;
 			width: 40px;
 			height: 1px;
-			background: #959595;
+			background: $color-gray;
 			transform: rotate(45deg);
 			transition: all 0.3s;
 		}

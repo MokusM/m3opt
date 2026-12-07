@@ -252,7 +252,7 @@ useDesktopAnimation(section, () => {
 	}
 
 	&__legend-item {
-		color: #484848;
+		color: $color-gray-dark;
 		display: flex;
 		align-items: center;
 		margin-bottom: 40px;
@@ -411,7 +411,7 @@ useDesktopAnimation(section, () => {
 			top: 0;
 			width: 100%;
 			height: 100%;
-			background: rgba(0, 0, 0, 0.6);
+			background: $color-overlay;
 			z-index: 1109;
 		}
 

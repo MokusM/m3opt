@@ -118,7 +118,7 @@ onBeforeUnmount(clearAvatar)
 	}
 
 	&__rating {
-		background: #131313;
+		background: $color-dark;
 		border-radius: 61px;
 		margin-bottom: 35px;
 		padding: 11px;
@@ -177,7 +177,7 @@ onBeforeUnmount(clearAvatar)
 		border: 0;
 		background: transparent;
 		font-size: 23px;
-		color: rgba(255, 255, 255, 0.38);
+		color: $color-white-dim;
 
 		&--active {
 			color: $color-red;

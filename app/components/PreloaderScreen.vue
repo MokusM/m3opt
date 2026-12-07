@@ -94,7 +94,7 @@ onMounted(() => {
 	}
 
 	&__wrapper--active &__line {
-		background: linear-gradient(262.21deg, $color-red 1.73%, #ff3407 100%);
+		background: linear-gradient(262.21deg, $color-red 1.73%, $color-red-light 100%);
 	}
 
 	&__wrapper--active &__count {

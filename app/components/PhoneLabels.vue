@@ -26,7 +26,7 @@ import { phones } from '~/constants/contacts'
 		font-weight: 500;
 		font-size: 14px;
 		line-height: 19px;
-		color: #a4a4a4;
+		color: $color-silver;
 		display: flex;
 		align-items: center;
 		padding: 15px 20px;
@@ -45,11 +45,11 @@ import { phones } from '~/constants/contacts'
 		color: $color-white;
 
 		.icon-kyivstar {
-			color: #00a0ff;
+			color: $color-kyivstar;
 		}
 
 		.icon-lifecell {
-			color: #ffc30b;
+			color: $color-lifecell;
 		}
 	}
 }

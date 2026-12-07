@@ -109,7 +109,7 @@ usePageIntro(list, () => {
 		font-weight: 800;
 		font-size: 50px;
 		line-height: 60px;
-		color: #000000;
+		color: $color-black;
 		margin-bottom: 23px;
 	}
 
@@ -128,7 +128,7 @@ usePageIntro(list, () => {
 	}
 
 	&__icon {
-		color: #000000;
+		color: $color-black;
 		margin-right: 17px;
 		font-size: 41px;
 	}
@@ -176,7 +176,7 @@ usePageIntro(list, () => {
 			left: 0;
 			width: 100%;
 			height: 100%;
-			border: 1px solid #000;
+			border: 1px solid $color-black;
 			border-radius: 50%;
 			pointer-events: none;
 		}

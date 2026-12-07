@@ -123,7 +123,7 @@ useDesktopAnimation(section, () => {
 
 		&:hover .products__image::before {
 			border-color: $color-orange;
-			background: radial-gradient(46.14% 51.59% at 47.14% 47.54%, rgba(255, 31, 0, 0) 0%, rgba(255, 61, 0, 0.1) 100%);
+			background: $gradient-glow;
 		}
 	}
 
@@ -222,7 +222,7 @@ useDesktopAnimation(section, () => {
 
 			&.swiper-slide-active .products__image::before {
 				border-color: $color-orange;
-				background: radial-gradient(46.14% 51.59% at 47.14% 47.54%, rgba(255, 31, 0, 0) 0%, rgba(255, 61, 0, 0.1) 100%);
+				background: $gradient-glow;
 			}
 		}
 	}

@@ -94,7 +94,7 @@ const openFromMenu = (name) => {
 		font-size: 70px;
 		line-height: 73px;
 		color: $color-white;
-		text-shadow: 0 4px 18px rgba(0, 0, 0, 0.25);
+		text-shadow: $text-shadow;
 
 		&:hover {
 			@include text-gradient(180deg);
@@ -125,7 +125,7 @@ const openFromMenu = (name) => {
 	}
 
 	&__phones {
-		background: linear-gradient(251.2deg, #1b1b1b 0.84%, #131313 99.17%);
+		background: linear-gradient(251.2deg, #1b1b1b 0.84%, $color-dark 99.17%);
 		box-shadow: 0 4px 40px rgba(0, 0, 0, 0.11);
 		border-radius: 30px;
 		max-width: 282px;
@@ -137,12 +137,12 @@ const openFromMenu = (name) => {
 		font-weight: 500;
 		font-size: 20px;
 		line-height: 28px;
-		color: #a4a4a4;
+		color: $color-silver;
 		height: 79px;
 		display: flex;
 		align-items: center;
 		justify-content: center;
-		background: linear-gradient(32.12deg, #000000 -108.32%, #151515 118.96%);
+		background: linear-gradient(32.12deg, $color-black -108.32%, #151515 118.96%);
 		box-shadow: 0 4px 40px rgba(0, 0, 0, 0.11);
 		border-radius: 23px;
 		margin-bottom: 22px;
@@ -220,11 +220,11 @@ const openFromMenu = (name) => {
 
 		&__phone:hover {
 			.icon-kyivstar {
-				color: #00a0ff;
+				color: $color-kyivstar;
 			}
 
 			.icon-lifecell {
-				color: #ffc30b;
+				color: $color-lifecell;
 			}
 		}
 	}
@@ -352,7 +352,7 @@ const openFromMenu = (name) => {
 			left: 0;
 			width: 100%;
 			height: 78px;
-			background: rgba(0, 0, 0, 0.6);
+			background: $color-overlay;
 		}
 
 		&__buttons {
