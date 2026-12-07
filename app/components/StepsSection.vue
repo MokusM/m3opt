@@ -47,10 +47,7 @@ useDesktopAnimation(section, () => {
 						<div class="steps__card" :tabindex="isMobile ? undefined : 0">
 							<div class="steps__count">{{ step.count }}</div>
 							<div class="steps__image">
-								<picture>
-									<source :srcset="step.imageWebp" type="image/webp" />
-									<img :src="step.image" alt="" loading="lazy" width="320" height="427" />
-								</picture>
+								<img :src="step.image" alt="" loading="lazy" width="320" height="427" />
 							</div>
 							<div class="steps__content">
 								<div class="steps__title">{{ step.title }}</div>

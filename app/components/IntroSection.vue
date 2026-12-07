@@ -1,10 +1,8 @@
 <script setup>
 import { gsap } from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
-import logoPng from '~/assets/images/lg-logo.png'
 import logoWebp from '~/assets/images/lg-logo.webp'
 import logoMobile from '~/assets/images/lg-logo-mobile.webp'
-import trowelPng from '~/assets/images/trowel.png'
 import trowelWebp from '~/assets/images/trowel.webp'
 import trowelMobile from '~/assets/images/trowel-mobile.webp'
 import { introTitle, introText, cards } from '~/constants/intro'
@@ -73,13 +71,12 @@ usePageIntro(intro, () => {
 		<div class="intro__bg-bottom">
 			<div class="intro__bg-concrete"></div>
 			<picture>
-				<source :srcset="trowelMobile" media="(max-width: 767px)" type="image/webp" />
-				<source :srcset="trowelWebp" type="image/webp" />
+				<source :srcset="trowelMobile" media="(max-width: 767px)" />
 				<img
 					ref="trowel"
 					class="intro__trowel"
 					:class="{ 'intro__trowel--moved': isTrowelMoved }"
-					:src="trowelPng"
+					:src="trowelWebp"
 					alt=""
 					width="1288"
 					height="898"
@@ -89,9 +86,8 @@ usePageIntro(intro, () => {
 		<div class="intro__bg-dark"></div>
 		<div class="intro__wrapper">
 			<picture class="intro__logo">
-				<source :srcset="logoMobile" media="(max-width: 767px)" type="image/webp" />
-				<source :srcset="logoWebp" type="image/webp" />
-				<img :src="logoPng" alt="M3 OPT" width="1755" height="367" />
+				<source :srcset="logoMobile" media="(max-width: 767px)" />
+				<img :src="logoWebp" alt="M3 OPT" width="1755" height="367" />
 			</picture>
 			<h1 class="intro__title">
 				<template v-for="(word, index) in introTitle" :key="`intro-word-${index}`">

@@ -60,10 +60,7 @@ useDesktopAnimation(section, () => {
 					<div class="swiper-wrapper">
 						<div v-for="(product, index) in products" :key="`product-${index}`" class="swiper-slide products__slide">
 							<div class="products__image">
-								<picture>
-									<source :srcset="product.imageWebp" type="image/webp" />
-									<img :src="product.image" :alt="product.title" loading="lazy" width="362" height="484" />
-								</picture>
+								<img :src="product.image" :alt="product.title" loading="lazy" width="362" height="484" />
 							</div>
 							<div class="products__text">
 								<div class="products__title">
