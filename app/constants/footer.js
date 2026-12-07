@@ -2,6 +2,8 @@ export const footerContactsTitle = "Оберіть зручний спосіб �
 
 export const subscribeTitle = 'Підписатися на новини та акції'
 
+export const subscribeEmail = 'Email'
+
 export const subscribeButton = 'Надіслати'
 
 export const policyLink = 'Політика конфіденційності'

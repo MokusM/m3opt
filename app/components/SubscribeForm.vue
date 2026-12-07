@@ -1,5 +1,5 @@
 <script setup>
-import { subscribeButton } from '~/constants/footer'
+import { subscribeEmail, subscribeButton } from '~/constants/footer'
 
 const { openPopup, closeMenu, isMenuOpen } = usePopup()
 const email = ref('')
@@ -17,8 +17,8 @@ const submitForm = () => {
 <template>
 	<form class="subscribe" @submit.prevent="submitForm">
 		<div class="subscribe__row">
-			<label :for="inputId" class="visually-hidden">Email</label>
-			<input :id="inputId" v-model="email" type="email" class="subscribe__input" placeholder="Email" autocomplete="email" required />
+			<label :for="inputId" class="visually-hidden">{{ subscribeEmail }}</label>
+			<input :id="inputId" v-model="email" type="email" class="subscribe__input" :placeholder="subscribeEmail" autocomplete="email" required />
 			<BaseButton class="subscribe__button" tag="button" type="submit" theme="red" size="large">{{ subscribeButton }}</BaseButton>
 		</div>
 	</form>
