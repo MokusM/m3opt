@@ -1,26 +1,31 @@
 <script setup>
-import { gsap } from 'gsap'
-import { cookies } from '~/constants/popups'
+import { ref, onMounted } from 'vue';
+import { gsap } from 'gsap';
+import { useLocalStorage } from '@vueuse/core';
+import BaseButton from '~/components/BaseButton.vue';
+import { cookies } from '~/constants/popups';
+import { usePageIntro } from '~/composables/useDesktopAnimation';
+import { usePopup } from '~/composables/usePopup';
 
-const { openPopup } = usePopup()
-const isShown = useLocalStorage('cookies-note-shown', false)
-const isVisible = ref(false)
-const note = ref(null)
+const { openPopup } = usePopup();
+const isShown = useLocalStorage('cookies-note-shown', false);
+const isVisible = ref(false);
+const note = ref(null);
 
 const accept = () => {
-	isShown.value = true
-	isVisible.value = false
-}
+	isShown.value = true;
+	isVisible.value = false;
+};
 
 onMounted(() => {
-	isVisible.value = !isShown.value
-})
+	isVisible.value = !isShown.value;
+});
 
 usePageIntro(note, () => {
 	if (note.value) {
-		gsap.from(note.value, { opacity: 0, duration: 1, delay: 6.5 })
+		gsap.from(note.value, { opacity: 0, duration: 1, delay: 6.5 });
 	}
-})
+});
 </script>
 
 <template>

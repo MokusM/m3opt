@@ -1,9 +1,12 @@
 <script setup>
-import { gsap } from 'gsap'
-import { cards } from '~/constants/intro'
+import { ref } from 'vue';
+import { gsap } from 'gsap';
+import { cards } from '~/constants/intro';
+import { usePageIntro } from '~/composables/useDesktopAnimation';
+import { usePopup } from '~/composables/usePopup';
 
-const { openPopup } = usePopup()
-const list = ref(null)
+const { openPopup } = usePopup();
+const list = ref(null);
 
 usePageIntro(list, () => {
 	gsap.from('.intro-cards__item', {
@@ -12,8 +15,8 @@ usePageIntro(list, () => {
 		delay: (index) => (index ? 0.8 : 0.5),
 		ease: 'power1.inOut',
 		scrollTrigger: { trigger: list.value, start: 'top bottom' },
-	})
-})
+	});
+});
 </script>
 
 <template>

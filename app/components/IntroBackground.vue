@@ -1,44 +1,46 @@
 <script setup>
-import { gsap } from 'gsap'
-import { ScrollTrigger } from 'gsap/ScrollTrigger'
-import trowelWebp from '~/assets/images/trowel.webp'
-import trowelMobile from '~/assets/images/trowel-mobile.webp'
+import { ref, onMounted, onBeforeUnmount } from 'vue';
+import { gsap } from 'gsap';
+import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import trowelWebp from '~/assets/images/trowel.webp';
+import trowelMobile from '~/assets/images/trowel-mobile.webp';
+import { usePageIntro } from '~/composables/useDesktopAnimation';
 
-const trowelStart = { x: 3620, y: -700 }
-const trowelShiftScroll = 400
+const trowelStart = { x: 3620, y: -700 };
+const trowelShiftScroll = 400;
 
-const background = ref(null)
-const trowel = ref(null)
-const isTrowelMoved = ref(false)
-let trowelTrigger = null
+const background = ref(null);
+const trowel = ref(null);
+const isTrowelMoved = ref(false);
+let trowelTrigger = null;
 
 onMounted(() => {
 	trowelTrigger = ScrollTrigger.create({
 		start: trowelShiftScroll,
 		onToggle: (self) => {
-			isTrowelMoved.value = self.isActive
+			isTrowelMoved.value = self.isActive;
 		},
-	})
-})
+	});
+});
 
-onBeforeUnmount(() => trowelTrigger?.kill())
+onBeforeUnmount(() => trowelTrigger?.kill());
 
 usePageIntro(background, () => {
-	gsap.fromTo('.intro-bg__texture', { rotation: -45, scale: 2 }, { rotation: 0, scale: 1, duration: 3, delay: 0.5, ease: 'power1.inOut' })
-	gsap.from('.intro-bg__concrete', { y: 500, duration: 1, delay: 1.5, ease: 'power1.inOut' })
+	gsap.fromTo('.intro-bg__texture', { rotation: -45, scale: 2 }, { rotation: 0, scale: 1, duration: 3, delay: 0.5, ease: 'power1.inOut' });
+	gsap.from('.intro-bg__concrete', { y: 500, duration: 1, delay: 1.5, ease: 'power1.inOut' });
 	gsap.from(trowel.value, {
 		x: () => trowelStart.x - trowel.value.offsetLeft,
 		y: trowelStart.y,
 		duration: 3,
 		delay: 1.6,
 		ease: 'power1.inOut',
-	})
+	});
 	gsap.to('.intro-bg__texture', {
 		y: () => background.value.offsetHeight,
 		ease: 'none',
 		scrollTrigger: { trigger: background.value, start: 'top top', end: 'bottom top', scrub: true, invalidateOnRefresh: true },
-	})
-})
+	});
+});
 </script>
 
 <template>

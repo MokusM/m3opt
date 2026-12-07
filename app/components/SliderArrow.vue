@@ -1,12 +1,12 @@
 <script setup>
-import { labels } from '~/constants/labels'
+import { labels } from '~/constants/labels';
 
 defineProps({
 	direction: {
 		type: String,
 		default: 'next',
 	},
-})
+});
 </script>
 
 <template>

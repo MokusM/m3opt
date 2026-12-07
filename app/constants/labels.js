@@ -14,4 +14,4 @@ export const labels = {
 	rating: 'Оцінка',
 	ratingOf: 'з',
 	phoneIncomplete: 'Введіть номер повністю',
-}
+};

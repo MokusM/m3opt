@@ -1,30 +1,37 @@
 <script setup>
-import { labels } from '~/constants/labels'
-import { callbackPopup } from '~/constants/popups'
-import { telegramLink, telegramText } from '~/constants/contacts'
+import { ref } from 'vue';
+import BaseButton from '~/components/BaseButton.vue';
+import PopupIcon from '~/components/PopupIcon.vue';
+import PopupTitle from '~/components/PopupTitle.vue';
+import PopupWindow from '~/components/PopupWindow.vue';
+import { labels } from '~/constants/labels';
+import { callbackPopup } from '~/constants/popups';
+import { telegramLink, telegramText } from '~/constants/contacts';
+import { usePopup } from '~/composables/usePopup';
+import { usePhoneMask } from '~/composables/usePhoneMask';
 
-const { openPopup } = usePopup()
-const { formatPhone, isPhoneComplete } = usePhoneMask()
-const name = ref('')
-const phone = ref('')
-const phoneInput = ref(null)
+const { openPopup } = usePopup();
+const { formatPhone, isPhoneComplete } = usePhoneMask();
+const name = ref('');
+const phone = ref('');
+const phoneInput = ref(null);
 
 const onPhoneInput = (event) => {
-	phone.value = formatPhone(event.target.value)
-	event.target.value = phone.value
-	event.target.setCustomValidity('')
-}
+	phone.value = formatPhone(event.target.value);
+	event.target.value = phone.value;
+	event.target.setCustomValidity('');
+};
 
 const submitForm = () => {
 	if (!isPhoneComplete(phone.value)) {
-		phoneInput.value.setCustomValidity(labels.phoneIncomplete)
-		phoneInput.value.reportValidity()
-		return
+		phoneInput.value.setCustomValidity(labels.phoneIncomplete);
+		phoneInput.value.reportValidity();
+		return;
 	}
-	name.value = ''
-	phone.value = ''
-	openPopup('callback-thanks')
-}
+	name.value = '';
+	phone.value = '';
+	openPopup('callback-thanks');
+};
 </script>
 
 <template>

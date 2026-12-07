@@ -1,10 +1,15 @@
 <script setup>
-import { labels } from '~/constants/labels'
-import { contactsTitle, callbackText, telegramLink, telegramText } from '~/constants/contacts'
-import { footerContactsTitle, subscribeTitle, policyLink, copyright, developerText, developerLink } from '~/constants/footer'
+import BaseButton from '~/components/BaseButton.vue';
+import PhoneLabels from '~/components/PhoneLabels.vue';
+import SubscribeForm from '~/components/SubscribeForm.vue';
+import { labels } from '~/constants/labels';
+import { contactsTitle, callbackText, telegramLink, telegramText } from '~/constants/contacts';
+import { footerContactsTitle, subscribeTitle, policyLink, copyright, developerText, developerLink } from '~/constants/footer';
+import { usePopup } from '~/composables/usePopup';
+import { useSmoothScroll } from '~/composables/useSmoothScroll';
 
-const { openPopup } = usePopup()
-const { scrollTo } = useSmoothScroll()
+const { openPopup } = usePopup();
+const { scrollTo } = useSmoothScroll();
 </script>
 
 <template>

@@ -1,8 +1,10 @@
 <script setup>
-import { labels } from '~/constants/labels'
-import { portAddress, stockAddress, mapShowText, mapSearchLink, mapCountry } from '~/constants/map'
-import { phones } from '~/constants/contacts'
-import { closeText } from '~/constants/popups'
+import { ref, computed } from 'vue';
+import BaseButton from '~/components/BaseButton.vue';
+import { labels } from '~/constants/labels';
+import { portAddress, stockAddress, mapShowText, mapSearchLink, mapCountry } from '~/constants/map';
+import { phones } from '~/constants/contacts';
+import { closeText } from '~/constants/popups';
 
 const props = defineProps({
 	marker: {
@@ -21,20 +23,20 @@ const props = defineProps({
 		type: Boolean,
 		default: false,
 	},
-})
+});
 
-const emit = defineEmits(['toggle', 'close', 'show', 'hide'])
+const emit = defineEmits(['toggle', 'close', 'show', 'hide']);
 
-const isPort = computed(() => props.type === 'port')
-const address = computed(() => [props.marker.city, ...(isPort.value ? portAddress : stockAddress)])
-const phone = phones[0]
-const button = ref(null)
+const isPort = computed(() => props.type === 'port');
+const address = computed(() => [props.marker.city, ...(isPort.value ? portAddress : stockAddress)]);
+const phone = phones[0];
+const button = ref(null);
 
 const close = () => {
-	emit('close')
-	button.value.focus({ preventScroll: true })
-}
-const mapLink = computed(() => `${mapSearchLink}${encodeURIComponent(`${props.marker.city}, ${mapCountry}`)}`)
+	emit('close');
+	button.value.focus({ preventScroll: true });
+};
+const mapLink = computed(() => `${mapSearchLink}${encodeURIComponent(`${props.marker.city}, ${mapCountry}`)}`);
 </script>
 
 <template>

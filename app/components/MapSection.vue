@@ -1,107 +1,114 @@
 <script setup>
-import { labels } from '~/constants/labels'
-import { gsap } from 'gsap'
-import mapImage from '~/assets/images/map.svg'
-import { mapIcon, mapTitle, mapText, mapButton, mapLegend, regionNames, ports, stocks } from '~/constants/map'
+import { ref } from 'vue';
+import { gsap } from 'gsap';
+import { useMediaQuery, onKeyStroke, onClickOutside } from '@vueuse/core';
+import MapMarker from '~/components/MapMarker.vue';
+import OrderButton from '~/components/OrderButton.vue';
+import SectionTitle from '~/components/SectionTitle.vue';
+import mapImage from '~/assets/images/map.svg';
+import { labels } from '~/constants/labels';
+import { mapIcon, mapTitle, mapText, mapButton, mapLegend, regionNames, ports, stocks } from '~/constants/map';
+import { useDesktopAnimation, revealTitle, revealUp } from '~/composables/useDesktopAnimation';
+import { usePopup } from '~/composables/usePopup';
 
-const { openPopup } = usePopup()
-const section = ref(null)
-const markersList = ref(null)
-const activeMarker = ref('')
-const isPinned = ref(false)
-const isDesktop = useMediaQuery('(min-width: 1024px)')
-const currentMarker = ref(0)
-const arrowSteps = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 }
+const { openPopup } = usePopup();
+const section = ref(null);
+const markersList = ref(null);
+const activeMarker = ref('');
+const isPinned = ref(false);
+const isDesktop = useMediaQuery('(min-width: 1024px)');
+const currentMarker = ref(0);
+const arrowSteps = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 };
 const markers = [
 	...ports.map((marker, index) => ({ ...marker, type: 'port', key: `port-${index}` })),
 	...stocks.map((marker, index) => ({ ...marker, type: 'stock', key: `stock-${index}` })),
-]
+];
 
 const closeMarker = () => {
-	activeMarker.value = ''
-	isPinned.value = false
-}
+	activeMarker.value = '';
+	isPinned.value = false;
+};
 
 const toggleMarker = (key) => {
 	if (activeMarker.value === key && isPinned.value) {
-		closeMarker()
-		return
+		closeMarker();
+		return;
 	}
-	activeMarker.value = key
-	isPinned.value = true
-}
+	activeMarker.value = key;
+	isPinned.value = true;
+};
 
 const showMarker = (key, event) => {
 	if (event.pointerType === 'mouse' && isDesktop.value && !isPinned.value) {
-		activeMarker.value = key
+		activeMarker.value = key;
 	}
-}
+};
 
 const hideMarker = (key, event) => {
 	if (event.pointerType === 'mouse' && !isPinned.value && activeMarker.value === key) {
-		activeMarker.value = ''
+		activeMarker.value = '';
 	}
-}
+};
 
 onKeyStroke('Escape', () => {
 	if (!activeMarker.value) {
-		return
+		return;
 	}
-	const marker = document.activeElement?.closest('.map-marker')
-	closeMarker()
-	marker?.querySelector('.map-marker__button')?.focus()
-})
+	const marker = document.activeElement?.closest('.map-marker');
+	closeMarker();
+	marker?.querySelector('.map-marker__button')?.focus();
+});
 
-onClickOutside(markersList, closeMarker)
+onClickOutside(markersList, closeMarker);
 
-const getMarkerButtons = () => [...markersList.value.querySelectorAll('.map-marker__button')]
+const getMarkerButtons = () => [...markersList.value.querySelectorAll('.map-marker__button')];
 
 const onMarkersFocus = (event) => {
-	const index = getMarkerButtons().indexOf(event.target)
+	const index = getMarkerButtons().indexOf(event.target);
 	if (index >= 0) {
-		currentMarker.value = index
+		currentMarker.value = index;
 	}
-}
+};
 
 const onMarkersKeydown = (event) => {
-	const buttons = getMarkerButtons()
-	const index = buttons.indexOf(event.target)
+	const buttons = getMarkerButtons();
+	const index = buttons.indexOf(event.target);
 	if (index < 0) {
-		return
+		return;
 	}
-	let next = null
+	let next = null;
 	if (event.key in arrowSteps) {
-		next = (index + arrowSteps[event.key] + buttons.length) % buttons.length
+		next = (index + arrowSteps[event.key] + buttons.length) % buttons.length;
 	}
 	if (event.key === 'Home') {
-		next = 0
+		next = 0;
 	}
 	if (event.key === 'End') {
-		next = buttons.length - 1
+		next = buttons.length - 1;
 	}
 	if (next === null) {
-		return
+		return;
 	}
-	event.preventDefault()
-	closeMarker()
-	currentMarker.value = next
-	buttons[next].focus()
-}
+	event.preventDefault();
+	closeMarker();
+	currentMarker.value = next;
+	buttons[next].focus();
+};
 
 useDesktopAnimation(section, () => {
-	revealTitle(section.value.querySelector('.section-title__heading'))
-	revealUp('.section-title__text', { y: 50 })
-	revealUp('.map', { y: 0, scale: 0.7 })
+	revealTitle(section.value.querySelector('.section-title__heading'));
+	revealUp('.section-title__text', { y: 50 });
+	revealUp('.map', { y: 0, scale: 0.7 });
 	gsap.from('.map-marker', {
 		opacity: 0,
 		duration: 1.25,
 		ease: 'power1.out',
 		stagger: (index, marker) => Number(marker.dataset.delay) / 1000,
 		scrollTrigger: { trigger: '.map', start: 'top 90%' },
-	})
-	revealUp('.map__legend-item', { trigger: '.map__legend', y: 50, stagger: 0.1 })
-	revealUp('.map-section__order', { y: 50 })
-})
+	});
+	revealUp('.map__legend-item', { trigger: '.map__legend', y: 50, stagger: 0.1 });
+	revealUp('.map-section__order', { y: 50 });
+});
 </script>
 
 <template>

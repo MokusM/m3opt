@@ -11,19 +11,22 @@
 		"lint": "eslint .",
 		"subset-fonts": "node scripts/subset-fonts.mjs"
 	},
+	"overrides": {
+		"vite": "8.3.3"
+	},
 	"dependencies": {
 		"@vueuse/core": "^15.1.0",
 		"@vueuse/nuxt": "^15.1.0",
 		"gsap": "^3.15.1",
 		"lenis": "^1.3.29",
-		"nuxt": "^4.7.0",
+		"nuxt": "~4.5.2",
 		"swiper": "^14.5.0",
 		"vue": "^3.5.46"
 	},
 	"devDependencies": {
 		"@nuxt/eslint": "^1.17.0",
 		"eslint": "^9.39.5",
-		"sass-embedded": "^1.108.2",
+		"sass": "^1.108.2",
 		"subset-font": "^2.10.0"
 	}
 }

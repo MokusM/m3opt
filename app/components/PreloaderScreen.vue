@@ -1,47 +1,50 @@
 <script setup>
-import { gsap } from 'gsap'
+import { ref, onMounted } from 'vue';
+import { gsap } from 'gsap';
+import { useSmoothScroll } from '~/composables/useSmoothScroll';
+import { useReducedMotion } from '~/composables/useReducedMotion';
 
-const isLoaded = useState('page-loaded', () => false)
-const screen = ref(null)
-const count = ref(0)
-const isActive = ref(false)
-const isHidden = ref(false)
+const isLoaded = useState('page-loaded', () => false);
+const screen = ref(null);
+const count = ref(0);
+const isActive = ref(false);
+const isHidden = ref(false);
 
 const finish = () => {
-	isLoaded.value = true
+	isLoaded.value = true;
 	gsap.to(screen.value, {
 		y: '101vh',
 		duration: 2,
 		ease: 'power1.inOut',
 		onComplete: () => {
-			isHidden.value = true
+			isHidden.value = true;
 		},
-	})
-}
+	});
+};
 
 onMounted(() => {
-	const { lockScroll, unlockScroll } = useSmoothScroll()
+	const { lockScroll, unlockScroll } = useSmoothScroll();
 	if (useReducedMotion()) {
-		isLoaded.value = true
-		isHidden.value = true
-		return
+		isLoaded.value = true;
+		isHidden.value = true;
+		return;
 	}
-	lockScroll()
-	const counter = { value: 0 }
+	lockScroll();
+	const counter = { value: 0 };
 	gsap.to(counter, {
 		value: 100,
 		duration: 1,
 		ease: 'none',
 		onUpdate: () => {
-			count.value = Math.round(counter.value)
-			isActive.value = count.value > 5
+			count.value = Math.round(counter.value);
+			isActive.value = count.value > 5;
 		},
 		onComplete: () => {
-			finish()
-			setTimeout(unlockScroll, 1000)
+			finish();
+			setTimeout(unlockScroll, 1000);
 		},
-	})
-})
+	});
+});
 </script>
 
 <template>

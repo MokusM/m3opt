@@ -1,18 +1,24 @@
 <script setup>
-import { gsap } from 'gsap'
-import logoWebp from '~/assets/images/lg-logo.webp'
-import logoMobile from '~/assets/images/lg-logo-mobile.webp'
-import { introTitle, introText } from '~/constants/intro'
-import { orderText } from '~/constants/contacts'
+import { ref } from 'vue';
+import { gsap } from 'gsap';
+import IntroBackground from '~/components/IntroBackground.vue';
+import IntroCards from '~/components/IntroCards.vue';
+import logoWebp from '~/assets/images/lg-logo.webp';
+import logoMobile from '~/assets/images/lg-logo-mobile.webp';
+import { introTitle, introText } from '~/constants/intro';
+import { orderText } from '~/constants/contacts';
+import { usePageIntro } from '~/composables/useDesktopAnimation';
+import { usePopup } from '~/composables/usePopup';
+import { useSmoothScroll } from '~/composables/useSmoothScroll';
 
-const { openPopup } = usePopup()
-const { scrollTo } = useSmoothScroll()
-const intro = ref(null)
+const { openPopup } = usePopup();
+const { scrollTo } = useSmoothScroll();
+const intro = ref(null);
 
 usePageIntro(intro, () => {
-	gsap.from('.intro__logo', { y: () => -window.innerHeight / 2, duration: 1, delay: 1.5, ease: 'power1.inOut' })
-	gsap.from('.intro__word', { y: 100, opacity: 0, duration: 1.5, ease: 'expo.out', stagger: 0.1, delay: 1.65 })
-	gsap.from('.intro__map-link', { y: 50, opacity: 0, duration: 1.25, delay: 2.1, ease: 'power1.out' })
+	gsap.from('.intro__logo', { y: () => -window.innerHeight / 2, duration: 1, delay: 1.5, ease: 'power1.inOut' });
+	gsap.from('.intro__word', { y: 100, opacity: 0, duration: 1.5, ease: 'expo.out', stagger: 0.1, delay: 1.65 });
+	gsap.from('.intro__map-link', { y: 50, opacity: 0, duration: 1.25, delay: 2.1, ease: 'power1.out' });
 	gsap.fromTo(
 		'.intro__order',
 		{ opacity: 0, scale: 0.6 },
@@ -23,8 +29,8 @@ usePageIntro(intro, () => {
 			],
 			delay: 4.5,
 		}
-	)
-})
+	);
+});
 </script>
 
 <template>

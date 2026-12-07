@@ -1,43 +1,49 @@
 <script setup>
-import { labels } from '~/constants/labels'
-import { reviewPopup } from '~/constants/popups'
-import { maxRating } from '~/constants/reviews'
+import { ref, computed, onBeforeUnmount } from 'vue';
+import BaseButton from '~/components/BaseButton.vue';
+import PopupIcon from '~/components/PopupIcon.vue';
+import PopupTitle from '~/components/PopupTitle.vue';
+import PopupWindow from '~/components/PopupWindow.vue';
+import { labels } from '~/constants/labels';
+import { reviewPopup } from '~/constants/popups';
+import { maxRating } from '~/constants/reviews';
+import { usePopup } from '~/composables/usePopup';
 
-const { openPopup } = usePopup()
-const name = ref('')
-const text = ref('')
-const rating = ref(0)
-const hoverRating = ref(0)
-const avatar = ref('')
+const { openPopup } = usePopup();
+const name = ref('');
+const text = ref('');
+const rating = ref(0);
+const hoverRating = ref(0);
+const avatar = ref('');
 
-const shownRating = computed(() => hoverRating.value || rating.value)
+const shownRating = computed(() => hoverRating.value || rating.value);
 
 const clearAvatar = () => {
 	if (avatar.value) {
-		URL.revokeObjectURL(avatar.value)
+		URL.revokeObjectURL(avatar.value);
 	}
-	avatar.value = ''
-}
+	avatar.value = '';
+};
 
 const onAvatarChange = (event) => {
-	const file = event.target.files[0]
+	const file = event.target.files[0];
 	if (!file) {
-		return
+		return;
 	}
-	clearAvatar()
-	avatar.value = URL.createObjectURL(file)
-}
+	clearAvatar();
+	avatar.value = URL.createObjectURL(file);
+};
 
 const submitForm = (event) => {
-	event.target.reset()
-	name.value = ''
-	text.value = ''
-	rating.value = 0
-	clearAvatar()
-	openPopup('review-thanks')
-}
+	event.target.reset();
+	name.value = '';
+	text.value = '';
+	rating.value = 0;
+	clearAvatar();
+	openPopup('review-thanks');
+};
 
-onBeforeUnmount(clearAvatar)
+onBeforeUnmount(clearAvatar);
 </script>
 
 <template>

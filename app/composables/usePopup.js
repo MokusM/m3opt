@@ -1,46 +1,48 @@
-let returnFocus = null
+import { useSmoothScroll } from '~/composables/useSmoothScroll';
+
+let returnFocus = null;
 
 const setPageInert = (value) => {
-	document.getElementById('__nuxt')?.toggleAttribute('inert', value)
-}
+	document.getElementById('__nuxt')?.toggleAttribute('inert', value);
+};
 
 export const usePopup = () => {
-	const activePopup = useState('active-popup', () => '')
-	const isMenuOpen = useState('menu-open', () => false)
-	const { lockScroll, unlockScroll } = useSmoothScroll()
+	const activePopup = useState('active-popup', () => '');
+	const isMenuOpen = useState('menu-open', () => false);
+	const { lockScroll, unlockScroll } = useSmoothScroll();
 
 	const openPopup = (name) => {
 		if (!activePopup.value) {
-			returnFocus = document.activeElement
+			returnFocus = document.activeElement;
 		}
-		activePopup.value = name
-		setPageInert(true)
-		lockScroll()
-	}
+		activePopup.value = name;
+		setPageInert(true);
+		lockScroll();
+	};
 
 	const closePopup = () => {
-		activePopup.value = ''
-		setPageInert(false)
+		activePopup.value = '';
+		setPageInert(false);
 		if (!isMenuOpen.value) {
-			unlockScroll()
+			unlockScroll();
 		}
-		returnFocus?.focus?.()
-		returnFocus = null
-	}
+		returnFocus?.focus?.();
+		returnFocus = null;
+	};
 
 	const toggleMenu = () => {
-		isMenuOpen.value = !isMenuOpen.value
+		isMenuOpen.value = !isMenuOpen.value;
 		if (isMenuOpen.value) {
-			lockScroll()
+			lockScroll();
 		} else {
-			unlockScroll()
+			unlockScroll();
 		}
-	}
+	};
 
 	const closeMenu = () => {
-		isMenuOpen.value = false
-		unlockScroll()
-	}
+		isMenuOpen.value = false;
+		unlockScroll();
+	};
 
-	return { activePopup, isMenuOpen, openPopup, closePopup, toggleMenu, closeMenu }
-}
+	return { activePopup, isMenuOpen, openPopup, closePopup, toggleMenu, closeMenu };
+};

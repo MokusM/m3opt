@@ -1,15 +1,15 @@
-import iconTitle from '~/assets/images/icon-title-3.png'
-import step1 from '~/assets/images/step-1.webp'
-import step2 from '~/assets/images/step-2.webp'
-import step3 from '~/assets/images/step-3.webp'
-import step4 from '~/assets/images/step-4.webp'
-import step5 from '~/assets/images/step-5.webp'
+import iconTitle from '~/assets/images/icon-title-3.png';
+import step1 from '~/assets/images/step-1.webp';
+import step2 from '~/assets/images/step-2.webp';
+import step3 from '~/assets/images/step-3.webp';
+import step4 from '~/assets/images/step-4.webp';
+import step5 from '~/assets/images/step-5.webp';
 
-export const stepsIcon = iconTitle
+export const stepsIcon = iconTitle;
 
-export const stepsTitle = ['Як', 'це працює']
+export const stepsTitle = ['Як', 'це працює'];
 
-export const stepsText = 'Виконаємо Ваше замовлення з гарантією та високим рівнем сервісу'
+export const stepsText = 'Виконаємо Ваше замовлення з гарантією та високим рівнем сервісу';
 
 export const steps = [
 	{
@@ -42,4 +42,4 @@ export const steps = [
 		title: 'Надсилання оригіналів документів',
 		text: '(надсилаємо оригінали документів у відділення Нової пошти, вказане клієнтом)',
 	},
-]
+];

@@ -1,11 +1,16 @@
 <script setup>
-import Swiper from 'swiper'
-import { stepsIcon, stepsTitle, stepsText, steps } from '~/constants/steps'
+import { ref, watch, onMounted, onBeforeUnmount } from 'vue';
+import Swiper from 'swiper';
+import { useMediaQuery } from '@vueuse/core';
+import SectionTitle from '~/components/SectionTitle.vue';
+import { stepsIcon, stepsTitle, stepsText, steps } from '~/constants/steps';
+import { useDesktopAnimation, revealTitle, revealUp } from '~/composables/useDesktopAnimation';
+import { useReducedMotion } from '~/composables/useReducedMotion';
 
-const section = ref(null)
-const slider = ref(null)
-const isMobile = useMediaQuery('(max-width: 1023px)')
-let swiper = null
+const section = ref(null);
+const slider = ref(null);
+const isMobile = useMediaQuery('(max-width: 1023px)');
+let swiper = null;
 
 const toggleSlider = (value) => {
 	if (value && !swiper) {
@@ -16,25 +21,25 @@ const toggleSlider = (value) => {
 				0: { centeredSlides: true },
 				481: { centeredSlides: false },
 			},
-		})
+		});
 	}
 	if (!value && swiper) {
-		swiper.destroy(true, true)
-		swiper = null
+		swiper.destroy(true, true);
+		swiper = null;
 	}
-}
+};
 
 onMounted(() => {
-	watch(isMobile, toggleSlider, { immediate: true })
-})
+	watch(isMobile, toggleSlider, { immediate: true });
+});
 
-onBeforeUnmount(() => swiper?.destroy())
+onBeforeUnmount(() => swiper?.destroy());
 
 useDesktopAnimation(section, () => {
-	revealTitle(section.value.querySelector('.section-title__heading'))
-	revealUp('.section-title__text', { y: 50 })
-	revealUp('.steps__item', { trigger: '.steps__swiper', delay: 0.2, stagger: 0.2 })
-})
+	revealTitle(section.value.querySelector('.section-title__heading'));
+	revealUp('.section-title__text', { y: 50 });
+	revealUp('.steps__item', { trigger: '.steps__swiper', delay: 0.2, stagger: 0.2 });
+});
 </script>
 
 <template>

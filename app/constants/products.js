@@ -1,16 +1,16 @@
-import iconTitle from '~/assets/images/icon-title-2.png'
-import pack1 from '~/assets/images/pack-1.webp'
-import pack2 from '~/assets/images/pack-2.webp'
-import pack3 from '~/assets/images/pack-3.webp'
-import pack4 from '~/assets/images/pack-4.webp'
-import pack5 from '~/assets/images/pack-5.webp'
-import pack6 from '~/assets/images/pack-6.webp'
+import iconTitle from '~/assets/images/icon-title-2.png';
+import pack1 from '~/assets/images/pack-1.webp';
+import pack2 from '~/assets/images/pack-2.webp';
+import pack3 from '~/assets/images/pack-3.webp';
+import pack4 from '~/assets/images/pack-4.webp';
+import pack5 from '~/assets/images/pack-5.webp';
+import pack6 from '~/assets/images/pack-6.webp';
 
-export const productsIcon = iconTitle
+export const productsIcon = iconTitle;
 
-export const productsTitle = ['Види', 'цементу']
+export const productsTitle = ['Види', 'цементу'];
 
-export const productsText = 'Якісний цемент від провідних турецьких і українських виробників оптом і вроздріб'
+export const productsText = 'Якісний цемент від провідних турецьких і українських виробників оптом і вроздріб';
 
 export const products = [
 	{
@@ -53,4 +53,4 @@ export const products = [
 		mark: 'марки CEM I 42,5 R',
 		text: ['Клас 42,5 R, на мішку — марка 550.', 'Для зовнішніх конструкцій: ґанків, сходів, огорож і фундаментів.', 'Мішки по 25 кг, від 60 штук.'],
 	},
-]
+];

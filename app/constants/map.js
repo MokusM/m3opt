@@ -1,27 +1,27 @@
-import iconTitle from '~/assets/images/icon-title-1.png'
+import iconTitle from '~/assets/images/icon-title-1.png';
 
-export const mapIcon = iconTitle
+export const mapIcon = iconTitle;
 
-export const mapTitle = ['Робочі', 'порти', 'відвантаження']
+export const mapTitle = ['Робочі', 'порти', 'відвантаження'];
 
-export const mapText = 'Автомобілями з Херсона, Бердянська, Запоріжжя, Дніпра, Одеси, Білгорода-Дністровського, Скадовська, Чорноморська. Доставка в будь-яку точку України.'
+export const mapText = 'Автомобілями з Херсона, Бердянська, Запоріжжя, Дніпра, Одеси, Білгорода-Дністровського, Скадовська, Чорноморська. Доставка в будь-яку точку України.';
 
-export const mapButton = "Зв'язатися з нами"
+export const mapButton = "Зв'язатися з нами";
 
-export const mapShowText = 'Показати на карті'
+export const mapShowText = 'Показати на карті';
 
-export const mapSearchLink = 'https://www.google.com/maps/search/?api=1&query='
+export const mapSearchLink = 'https://www.google.com/maps/search/?api=1&query=';
 
-export const mapCountry = 'Україна'
+export const mapCountry = 'Україна';
 
-export const portAddress = ['Вул. Прикладна 36']
+export const portAddress = ['Вул. Прикладна 36'];
 
-export const stockAddress = ['вул. Прикладна', 'будинок 10-а']
+export const stockAddress = ['вул. Прикладна', 'будинок 10-а'];
 
 export const mapLegend = [
 	{ icon: 'icon-port', text: 'Робочі порти відвантаження' },
 	{ icon: 'icon-house', text: 'Склади/магазини роздрібного продажу' },
-]
+];
 
 export const regionNames = [
 	{ text: 'Луцьк', x: 206.6, y: 153 },
@@ -50,7 +50,7 @@ export const regionNames = [
 	{ text: 'Чернівці', x: 290.8, y: 490 },
 	{ text: 'Івано-', x: 185.4, y: 436 },
 	{ text: 'Франківськ', x: 203.5, y: 454 },
-]
+];
 
 export const ports = [
 	{ city: 'м. Одеса', left: '39%', top: '81.5%', delay: 200, hasPhone: true },
@@ -65,7 +65,7 @@ export const ports = [
 	{ city: 'м. Дніпро', left: '67%', top: '54.4%', delay: 200, hasPhone: false },
 	{ city: 'м. Запоріжжя', left: '69.1%', top: '64.8%', delay: 400, hasPhone: true },
 	{ city: 'м. Запоріжжя', left: '78.5%', top: '66.6%', delay: 600, hasPhone: false },
-]
+];
 
 export const stocks = [
 	{ city: 'м. Одеса', left: '36.45%', top: '85.2%', delay: 700, hasPhone: true },
@@ -119,4 +119,4 @@ export const stocks = [
 	{ city: 'м. Чернігів', left: '57.1%', top: '20.2%', delay: 700, hasPhone: false },
 	{ city: 'м. Суми', left: '62.7%', top: '14.5%', delay: 1100, hasPhone: false },
 	{ city: 'м. Суми', left: '69.6%', top: '22.8%', delay: 800, hasPhone: false },
-]
+];

@@ -1,17 +1,20 @@
 <script setup>
-import { subscribeEmail, subscribeButton } from '~/constants/footer'
+import { ref, useId } from 'vue';
+import BaseButton from '~/components/BaseButton.vue';
+import { subscribeEmail, subscribeButton } from '~/constants/footer';
+import { usePopup } from '~/composables/usePopup';
 
-const { openPopup, closeMenu, isMenuOpen } = usePopup()
-const email = ref('')
-const inputId = useId()
+const { openPopup, closeMenu, isMenuOpen } = usePopup();
+const email = ref('');
+const inputId = useId();
 
 const submitForm = () => {
-	email.value = ''
+	email.value = '';
 	if (isMenuOpen.value) {
-		closeMenu()
+		closeMenu();
 	}
-	openPopup('subscribe-thanks')
-}
+	openPopup('subscribe-thanks');
+};
 </script>
 
 <template>

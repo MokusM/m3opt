@@ -1,18 +1,25 @@
 <script setup>
-import { labels } from '~/constants/labels'
-import Swiper from 'swiper'
-import { Navigation, EffectFade } from 'swiper/modules'
-import { reviewsIcon, reviewsTitle, reviewsText, reviewsButton, reviews, maxRating } from '~/constants/reviews'
+import { ref, onMounted, onBeforeUnmount } from 'vue';
+import Swiper from 'swiper';
+import { Navigation, EffectFade } from 'swiper/modules';
+import BaseButton from '~/components/BaseButton.vue';
+import SectionTitle from '~/components/SectionTitle.vue';
+import SliderArrow from '~/components/SliderArrow.vue';
+import { labels } from '~/constants/labels';
+import { reviewsIcon, reviewsTitle, reviewsText, reviewsButton, reviews, maxRating } from '~/constants/reviews';
+import { useDesktopAnimation, revealTitle, revealUp } from '~/composables/useDesktopAnimation';
+import { usePopup } from '~/composables/usePopup';
+import { useReducedMotion } from '~/composables/useReducedMotion';
 
-const { openPopup } = usePopup()
-const section = ref(null)
-const avatarsSlider = ref(null)
-const textSlider = ref(null)
-const prevArrow = ref(null)
-const nextArrow = ref(null)
-const avatars = [...reviews, ...reviews]
-let avatarsSwiper = null
-let textSwiper = null
+const { openPopup } = usePopup();
+const section = ref(null);
+const avatarsSlider = ref(null);
+const textSlider = ref(null);
+const prevArrow = ref(null);
+const nextArrow = ref(null);
+const avatars = [...reviews, ...reviews];
+let avatarsSwiper = null;
+let textSwiper = null;
 
 onMounted(() => {
 	avatarsSwiper = new Swiper(avatarsSlider.value, {
@@ -21,7 +28,7 @@ onMounted(() => {
 		slidesPerView: 5,
 		centeredSlides: true,
 		slideToClickedSlide: true,
-	})
+	});
 	textSwiper = new Swiper(textSlider.value, {
 		modules: [Navigation, EffectFade],
 		loop: true,
@@ -30,32 +37,32 @@ onMounted(() => {
 		fadeEffect: { crossFade: true },
 		autoHeight: true,
 		navigation: { prevEl: prevArrow.value.$el, nextEl: nextArrow.value.$el },
-	})
+	});
 	avatarsSwiper.on('slideChange', () => {
-		const index = avatarsSwiper.realIndex % reviews.length
+		const index = avatarsSwiper.realIndex % reviews.length;
 		if (textSwiper.realIndex !== index) {
-			textSwiper.slideToLoop(index)
+			textSwiper.slideToLoop(index);
 		}
-	})
+	});
 	textSwiper.on('slideChange', () => {
 		if (avatarsSwiper.realIndex % reviews.length !== textSwiper.realIndex) {
-			avatarsSwiper.slideToLoop(textSwiper.realIndex)
+			avatarsSwiper.slideToLoop(textSwiper.realIndex);
 		}
-	})
-})
+	});
+});
 
 onBeforeUnmount(() => {
-	avatarsSwiper?.destroy()
-	textSwiper?.destroy()
-})
+	avatarsSwiper?.destroy();
+	textSwiper?.destroy();
+});
 
 useDesktopAnimation(section, () => {
-	revealTitle(section.value.querySelector('.section-title__heading'))
-	revealUp('.section-title__text', { y: 50 })
-	revealUp('.reviews__avatar-slide', { trigger: '.reviews__avatars', delay: 0.4, stagger: 0.2 })
-	revealUp('.reviews__texts')
-	revealUp('.reviews__button')
-})
+	revealTitle(section.value.querySelector('.section-title__heading'));
+	revealUp('.section-title__text', { y: 50 });
+	revealUp('.reviews__avatar-slide', { trigger: '.reviews__avatars', delay: 0.4, stagger: 0.2 });
+	revealUp('.reviews__texts');
+	revealUp('.reviews__button');
+});
 </script>
 
 <template>

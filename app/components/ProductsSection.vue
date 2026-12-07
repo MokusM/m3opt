@@ -1,26 +1,32 @@
 <script setup>
-import Swiper from 'swiper'
-import { Navigation, Pagination } from 'swiper/modules'
-import 'swiper/css/pagination'
-import { productsIcon, productsTitle, productsText, products } from '~/constants/products'
+import { ref, onMounted, onBeforeUnmount } from 'vue';
+import Swiper from 'swiper';
+import { Navigation, Pagination } from 'swiper/modules';
+import 'swiper/css/pagination';
+import { useIntersectionObserver } from '@vueuse/core';
+import SectionTitle from '~/components/SectionTitle.vue';
+import SliderArrow from '~/components/SliderArrow.vue';
+import { productsIcon, productsTitle, productsText, products } from '~/constants/products';
+import { useDesktopAnimation, revealTitle, revealUp } from '~/composables/useDesktopAnimation';
+import { useReducedMotion } from '~/composables/useReducedMotion';
 
-const section = ref(null)
-const slider = ref(null)
-const prevArrow = ref(null)
-const nextArrow = ref(null)
-const pagination = ref(null)
-const isBackgroundShown = ref(false)
-let swiper = null
+const section = ref(null);
+const slider = ref(null);
+const prevArrow = ref(null);
+const nextArrow = ref(null);
+const pagination = ref(null);
+const isBackgroundShown = ref(false);
+let swiper = null;
 
 useIntersectionObserver(
 	section,
 	([entry]) => {
 		if (entry.isIntersecting) {
-			isBackgroundShown.value = true
+			isBackgroundShown.value = true;
 		}
 	},
 	{ rootMargin: '800px 0px' }
-)
+);
 
 onMounted(() => {
 	swiper = new Swiper(slider.value, {
@@ -38,16 +44,16 @@ onMounted(() => {
 				centeredSlides: false,
 			},
 		},
-	})
-})
+	});
+});
 
-onBeforeUnmount(() => swiper?.destroy())
+onBeforeUnmount(() => swiper?.destroy());
 
 useDesktopAnimation(section, () => {
-	revealTitle(section.value.querySelector('.section-title__heading'))
-	revealUp('.section-title__text', { y: 50 })
-	revealUp('.products__slide.swiper-slide-visible', { trigger: '.products__slider', delay: 0.4, stagger: 0.2 })
-})
+	revealTitle(section.value.querySelector('.section-title__heading'));
+	revealUp('.section-title__text', { y: 50 });
+	revealUp('.products__slide.swiper-slide-visible', { trigger: '.products__slider', delay: 0.4, stagger: 0.2 });
+});
 </script>
 
 <template>

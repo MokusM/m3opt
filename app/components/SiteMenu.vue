@@ -1,21 +1,27 @@
 <script setup>
-import { labels } from '~/constants/labels'
-import { menuLinks } from '~/constants/menu'
-import { contactsTitle, phones, telegramLink, callbackText, orderText, officeTitle, officeAddress } from '~/constants/contacts'
-import { subscribeTitle } from '~/constants/footer'
+import BaseButton from '~/components/BaseButton.vue';
+import OrderButton from '~/components/OrderButton.vue';
+import PhoneLabels from '~/components/PhoneLabels.vue';
+import SubscribeForm from '~/components/SubscribeForm.vue';
+import { labels } from '~/constants/labels';
+import { menuLinks } from '~/constants/menu';
+import { contactsTitle, phones, telegramLink, callbackText, orderText, officeTitle, officeAddress } from '~/constants/contacts';
+import { subscribeTitle } from '~/constants/footer';
+import { usePopup } from '~/composables/usePopup';
+import { useSmoothScroll } from '~/composables/useSmoothScroll';
 
-const { isMenuOpen, closeMenu, openPopup } = usePopup()
-const { scrollTo } = useSmoothScroll()
+const { isMenuOpen, closeMenu, openPopup } = usePopup();
+const { scrollTo } = useSmoothScroll();
 
 const goTo = (target) => {
-	closeMenu()
-	scrollTo(target)
-}
+	closeMenu();
+	scrollTo(target);
+};
 
 const openFromMenu = (name) => {
-	closeMenu()
-	openPopup(name)
-}
+	closeMenu();
+	openPopup(name);
+};
 </script>
 
 <template>

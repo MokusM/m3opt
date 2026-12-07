@@ -1,23 +1,24 @@
 <script setup>
-import { labels } from '~/constants/labels'
-import { errorBrand, errorButton, errorPages } from '~/constants/error'
-import logo from '~/assets/images/logo.svg'
+import { computed } from 'vue';
+import logo from '~/assets/images/logo.svg';
+import { labels } from '~/constants/labels';
+import { errorBrand, errorButton, errorPages } from '~/constants/error';
 
 const props = defineProps({
 	error: {
 		type: Object,
 		default: () => ({}),
 	},
-})
+});
 
-const { baseURL } = useRuntimeConfig().app
-const code = computed(() => props.error?.statusCode || 500)
-const page = computed(() => (code.value === 404 ? errorPages.notFound : errorPages.failed))
+const { baseURL } = useRuntimeConfig().app;
+const code = computed(() => props.error?.statusCode || 500);
+const page = computed(() => (code.value === 404 ? errorPages.notFound : errorPages.failed));
 
 useHead({
 	title: () => `${page.value.title} — ${errorBrand}`,
 	link: [{ key: 'favicon', rel: 'icon', type: 'image/svg+xml', href: `${baseURL}favicon.svg` }],
-})
+});
 </script>
 
 <template>

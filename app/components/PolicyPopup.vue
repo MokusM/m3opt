@@ -1,5 +1,7 @@
 <script setup>
-import { policyTitle, policyText } from '~/constants/policy'
+import PopupWindow from '~/components/PopupWindow.vue';
+import { policyTitle, policyText } from '~/constants/policy';
+
 </script>
 
 <template>

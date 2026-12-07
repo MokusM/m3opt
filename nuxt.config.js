@@ -41,8 +41,8 @@ export default defineNuxtConfig({
 	hooks: {
 		'build:manifest': (manifest) => {
 			for (const item of Object.values(manifest)) {
-				item.prefetch = false
-				item.preload = Boolean(item.isEntry)
+				item.prefetch = false;
+				item.preload = Boolean(item.isEntry);
 			}
 		},
 	},
@@ -50,4 +50,4 @@ export default defineNuxtConfig({
 		enabled: false,
 	},
 	telemetry: false,
-})
+});

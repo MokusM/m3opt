@@ -5,4 +5,4 @@ export const menuLinks = [
 	{ text: 'Види цементу', target: '#products' },
 	{ text: 'Як це працює', target: '#steps' },
 	{ text: 'Відгуки', target: '#reviews' },
-]
+];

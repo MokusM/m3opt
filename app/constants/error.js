@@ -1,6 +1,6 @@
-export const errorBrand = 'M3 Opt'
+export const errorBrand = 'M3 Opt';
 
-export const errorButton = 'На головну'
+export const errorButton = 'На головну';
 
 export const errorPages = {
 	notFound: {
@@ -11,4 +11,4 @@ export const errorPages = {
 		title: 'Щось пішло не так',
 		text: 'Сторінка не завантажилася. Спробуйте оновити її або поверніться на головну.',
 	},
-}
+};

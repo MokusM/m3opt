@@ -1,19 +1,19 @@
-import iconTitle from '~/assets/images/icon-title-4.png'
-import avatar1 from '~/assets/images/reviews-1.jpg'
-import avatar2 from '~/assets/images/reviews-2.jpg'
-import avatar3 from '~/assets/images/reviews-3.jpg'
-import avatar4 from '~/assets/images/reviews-4.jpg'
-import avatar5 from '~/assets/images/reviews-5.jpg'
+import iconTitle from '~/assets/images/icon-title-4.png';
+import avatar1 from '~/assets/images/reviews-1.jpg';
+import avatar2 from '~/assets/images/reviews-2.jpg';
+import avatar3 from '~/assets/images/reviews-3.jpg';
+import avatar4 from '~/assets/images/reviews-4.jpg';
+import avatar5 from '~/assets/images/reviews-5.jpg';
 
-export const reviewsIcon = iconTitle
+export const reviewsIcon = iconTitle;
 
-export const reviewsTitle = ['Відгуки']
+export const reviewsTitle = ['Відгуки'];
 
-export const reviewsText = 'Наші клієнти довіряють нам'
+export const reviewsText = 'Наші клієнти довіряють нам';
 
-export const reviewsButton = 'Залишити відгук'
+export const reviewsButton = 'Залишити відгук';
 
-export const maxRating = 5
+export const maxRating = 5;
 
 export const reviews = [
 	{
@@ -46,4 +46,4 @@ export const reviews = [
 		rating: 4,
 		text: "Терміново потрібні були 3 т на перекриття, бо попередній постачальник підвів. Подзвонив зранку, а ввечері цемент уже був на об'єкті. Менеджер одразу назвав суму з доставкою, без доплат потім. Якість хороша: суміш пластична, добре вкладається, поверхня після висихання рівна, без висолів.",
 	},
-]
+];

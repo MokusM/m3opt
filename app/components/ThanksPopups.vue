@@ -1,7 +1,12 @@
 <script setup>
-import { thanksPopups, thanksNote, thanksButton } from '~/constants/popups'
+import BaseButton from '~/components/BaseButton.vue';
+import PopupIcon from '~/components/PopupIcon.vue';
+import PopupTitle from '~/components/PopupTitle.vue';
+import PopupWindow from '~/components/PopupWindow.vue';
+import { thanksPopups, thanksNote, thanksButton } from '~/constants/popups';
+import { usePopup } from '~/composables/usePopup';
 
-const { closePopup } = usePopup()
+const { closePopup } = usePopup();
 </script>
 
 <template>

@@ -1,36 +1,38 @@
 <script setup>
-import { ScrollTrigger } from 'gsap/ScrollTrigger'
-import texture from '~/assets/images/main-screen-1.webp'
-import logo from '~/assets/images/lg-logo.webp'
-import logoMobile from '~/assets/images/lg-logo-mobile.webp'
-import ErrorPage from '~/error.vue'
+import { onBeforeMount, onMounted, onBeforeUnmount } from 'vue';
+import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import ErrorPage from '~/error.vue';
+import texture from '~/assets/images/main-screen-1.webp';
+import logo from '~/assets/images/lg-logo.webp';
+import logoMobile from '~/assets/images/lg-logo-mobile.webp';
+import { useSmoothScroll } from '~/composables/useSmoothScroll';
 
-const { initScroll, destroyScroll } = useSmoothScroll()
-const { baseURL } = useRuntimeConfig().app
-const isMissing = !['/', '/index.html'].includes(useRoute().path)
-const notFound = { statusCode: 404 }
+const { initScroll, destroyScroll } = useSmoothScroll();
+const { baseURL } = useRuntimeConfig().app;
+const isMissing = !['/', '/index.html'].includes(useRoute().path);
+const notFound = { statusCode: 404 };
 
 const pageLinks = [
 	{ rel: 'preload', as: 'image', href: texture, fetchpriority: 'high' },
 	{ rel: 'preload', as: 'image', href: logo, media: '(min-width: 768px)' },
 	{ rel: 'preload', as: 'image', href: logoMobile, media: '(max-width: 767px)' },
-]
+];
 
 useHead({
 	link: [{ key: 'favicon', rel: 'icon', type: 'image/svg+xml', href: `${baseURL}favicon.svg` }, ...(isMissing ? [] : pageLinks)],
-})
+});
 
 onBeforeMount(() => {
 	if (!isMissing) {
-		initScroll()
+		initScroll();
 	}
-})
+});
 
 onMounted(() => {
-	window.addEventListener('load', () => ScrollTrigger.refresh())
-})
+	window.addEventListener('load', () => ScrollTrigger.refresh());
+});
 
-onBeforeUnmount(destroyScroll)
+onBeforeUnmount(destroyScroll);
 </script>
 
 <template>

@@ -1,5 +1,8 @@
 <script setup>
-import { closeText } from '~/constants/popups'
+import { ref, computed, watch, nextTick } from 'vue';
+import { onKeyStroke } from '@vueuse/core';
+import { closeText } from '~/constants/popups';
+import { usePopup } from '~/composables/usePopup';
 
 const props = defineProps({
 	name: {
@@ -14,43 +17,43 @@ const props = defineProps({
 		type: String,
 		default: '',
 	},
-})
+});
 
-const { activePopup, closePopup } = usePopup()
-const dialog = ref(null)
-const isOpen = computed(() => activePopup.value === props.name)
-const focusableSelector = 'a[href], button:not([disabled]), input:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])'
+const { activePopup, closePopup } = usePopup();
+const dialog = ref(null);
+const isOpen = computed(() => activePopup.value === props.name);
+const focusableSelector = 'a[href], button:not([disabled]), input:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])';
 
 watch(isOpen, async (value) => {
 	if (value) {
-		await nextTick()
-		dialog.value?.focus()
+		await nextTick();
+		dialog.value?.focus();
 	}
-})
+});
 
 const trapFocus = (event) => {
-	const items = [...dialog.value.querySelectorAll(focusableSelector)].filter((item) => item.getClientRects().length)
+	const items = [...dialog.value.querySelectorAll(focusableSelector)].filter((item) => item.getClientRects().length);
 	if (!items.length) {
-		return
+		return;
 	}
-	const first = items[0]
-	const last = items[items.length - 1]
+	const first = items[0];
+	const last = items[items.length - 1];
 	if (event.shiftKey && (document.activeElement === first || document.activeElement === dialog.value)) {
-		event.preventDefault()
-		last.focus()
-		return
+		event.preventDefault();
+		last.focus();
+		return;
 	}
 	if (!event.shiftKey && document.activeElement === last) {
-		event.preventDefault()
-		first.focus()
+		event.preventDefault();
+		first.focus();
 	}
-}
+};
 
 onKeyStroke('Escape', () => {
 	if (isOpen.value) {
-		closePopup()
+		closePopup();
 	}
-})
+});
 </script>
 
 <template>

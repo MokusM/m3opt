@@ -1,31 +1,38 @@
 <script setup>
-import { labels } from '~/constants/labels'
-import { gsap } from 'gsap'
-import logo from '~/assets/images/logo.svg'
-import { contactsTitle, phones, telegramLink, callbackText } from '~/constants/contacts'
+import { ref } from 'vue';
+import { gsap } from 'gsap';
+import { onKeyStroke } from '@vueuse/core';
+import BaseButton from '~/components/BaseButton.vue';
+import SiteMenu from '~/components/SiteMenu.vue';
+import logo from '~/assets/images/logo.svg';
+import { labels } from '~/constants/labels';
+import { contactsTitle, phones, telegramLink, callbackText } from '~/constants/contacts';
+import { usePageIntro } from '~/composables/useDesktopAnimation';
+import { usePopup } from '~/composables/usePopup';
+import { useSmoothScroll } from '~/composables/useSmoothScroll';
 
-const { activePopup, isMenuOpen, toggleMenu, closeMenu, openPopup } = usePopup()
-const { scrollTo } = useSmoothScroll()
-const header = ref(null)
-const burger = ref(null)
+const { activePopup, isMenuOpen, toggleMenu, closeMenu, openPopup } = usePopup();
+const { scrollTo } = useSmoothScroll();
+const header = ref(null);
+const burger = ref(null);
 
 const goHome = () => {
 	if (isMenuOpen.value) {
-		closeMenu()
+		closeMenu();
 	}
-	scrollTo('#main')
-}
+	scrollTo('#main');
+};
 
 onKeyStroke('Escape', () => {
 	if (isMenuOpen.value && !activePopup.value) {
-		closeMenu()
-		burger.value.focus()
+		closeMenu();
+		burger.value.focus();
 	}
-})
+});
 
 usePageIntro(header, () => {
-	gsap.from(header.value, { y: -100, duration: 1, ease: 'power1.inOut', delay: 2.5 })
-})
+	gsap.from(header.value, { y: -100, duration: 1, ease: 'power1.inOut', delay: 2.5 });
+});
 </script>
 
 <template>

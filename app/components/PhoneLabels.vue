@@ -1,5 +1,6 @@
 <script setup>
-import { phones } from '~/constants/contacts'
+import { phones } from '~/constants/contacts';
+
 </script>
 
 <template>
