@@ -92,15 +92,12 @@ useDesktopAnimation(section, () => {
 	revealTitle(section.value.querySelector('.section-title__heading'))
 	revealUp('.section-title__text', { y: 50 })
 	revealUp('.map', { y: 0, scale: 0.7 })
-	const markers = gsap.utils.toArray('.map-marker')
-	markers.forEach((marker) => {
-		gsap.from(marker, {
-			opacity: 0,
-			duration: 1.25,
-			ease: 'power1.out',
-			delay: Number(marker.dataset.delay) / 1000,
-			scrollTrigger: { trigger: '.map', start: 'top 90%' },
-		})
+	gsap.from('.map-marker', {
+		opacity: 0,
+		duration: 1.25,
+		ease: 'power1.out',
+		stagger: (index, marker) => Number(marker.dataset.delay) / 1000,
+		scrollTrigger: { trigger: '.map', start: 'top 90%' },
 	})
 	revealUp('.map__legend-item', { trigger: '.map__legend', y: 50, stagger: 0.1 })
 	revealUp('.map-section__order', { y: 50 })
