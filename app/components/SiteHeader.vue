@@ -4,8 +4,24 @@ import { gsap } from 'gsap'
 import logo from '~/assets/images/logo.svg'
 import { contactsTitle, phones, telegramLink, callbackText } from '~/constants/contacts'
 
-const { isMenuOpen, toggleMenu, openPopup } = usePopup()
+const { activePopup, isMenuOpen, toggleMenu, closeMenu, openPopup } = usePopup()
+const { scrollTo } = useSmoothScroll()
 const header = ref(null)
+const burger = ref(null)
+
+const goHome = () => {
+	if (isMenuOpen.value) {
+		closeMenu()
+	}
+	scrollTo('#main')
+}
+
+onKeyStroke('Escape', () => {
+	if (isMenuOpen.value && !activePopup.value) {
+		closeMenu()
+		burger.value.focus()
+	}
+})
 
 usePageIntro(header, () => {
 	gsap.from(header.value, { y: -100, duration: 1, ease: 'power1.inOut', delay: 2.5 })
@@ -15,7 +31,7 @@ usePageIntro(header, () => {
 <template>
 	<header ref="header" class="header">
 		<div class="header__wrapper">
-			<a href="#main" class="header__logo" :aria-label="labels.home">
+			<a href="#main" class="header__logo" :aria-label="labels.home" @click.prevent="goHome">
 				<img :src="logo" alt="" width="127" height="19" />
 			</a>
 			<ul class="header__contacts">
@@ -30,6 +46,7 @@ usePageIntro(header, () => {
 			<BaseButton class="header__telegram" tag="a" :href="telegramLink" target="_blank" rel="noopener" theme="round" icon="icon-telegram" :aria-label="labels.telegram" />
 			<BaseButton class="header__callback" icon="icon-phone" @click="openPopup('callback')">{{ callbackText }}</BaseButton>
 			<button
+				ref="burger"
 				type="button"
 				class="header__burger"
 				:class="{ 'header__burger--active': isMenuOpen }"
